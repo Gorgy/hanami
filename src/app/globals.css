@@ -11,6 +11,7 @@
   --cult-accent: #17aa74;
   --cult-surface: #ededed;
   --cult-footer: #e8e8e8;
+  --font-jost: Jost, Avenir Next, Montserrat, Inter, Arial, sans-serif;
   --font-display: var(--font-jost);
 }
 

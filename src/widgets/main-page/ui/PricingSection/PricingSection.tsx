@@ -2,6 +2,12 @@ import { pricingPackages } from '../../model/content';
 
 export const PricingSection = () => (
   <section className="bg-white px-6 pb-16 md:px-11 md:pb-24" id="services">
+    <div className="mx-auto max-w-page">
+      <h2 className="mb-8 text-[32px] font-extrabold leading-[1.1] text-cult-slate md:mb-10 md:text-[44px]">
+        Пакеты услуг
+      </h2>
+    </div>
+
     <div className="mx-auto grid max-w-page gap-6 lg:grid-cols-3">
       {pricingPackages.map((item) => (
         <article className="flex flex-col rounded-[28px] bg-cult-surface px-6 py-8 text-cult-slate" key={item.title}>

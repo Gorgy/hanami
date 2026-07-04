@@ -1,14 +1,7 @@
 import type { Metadata } from 'next';
-import { Jost } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import './globals.css';
-
-const jost = Jost({
-  subsets: ['cyrillic', 'latin'],
-  display: 'swap',
-  variable: '--font-jost',
-});
 
 export const metadata: Metadata = {
   title: 'Ханами | Контент и SMM для бизнеса',
@@ -24,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="ru" className={jost.variable}>
+    <html lang="ru">
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
