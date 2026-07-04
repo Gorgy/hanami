@@ -1,0 +1,47 @@
+---
+description: "API и управление состоянием для Next.js сайта"
+alwaysApply: false
+---
+# API и управление состоянием
+
+## Приоритет выбора состояния
+
+Для публичного сайта не добавляй тяжелое управление состоянием без необходимости.
+
+1. **Server Components / static data** — для статичного контента и SEO-значимых данных.
+2. **React local state** (`useState` / `useReducer`) — для состояния одного client component.
+3. **Scoped React Context** — для состояния, нужного нескольким компонентам внутри одного сценария.
+4. **Server Actions / Route Handlers** — для форм и серверных операций, если они нужны.
+5. **External state manager** — только после отдельного согласования, если появится сложный глобальный сценарий.
+
+Не добавляй Redux/RTK Query/Zustand на будущее.
+
+## API-запросы
+
+- Для server-side данных используй `fetch` в Server Components или отдельные функции в `shared/api`.
+- Для отправки форм предпочитай Server Actions или Route Handlers, если это подходит под deployment.
+- Типизируй request/response явно.
+- DTO и маппинг размещай рядом с API-функцией или в слайсе, которому они принадлежат.
+
+```typescript
+export type TLeadRequest = {
+  name: string;
+  phone: string;
+};
+
+export const sendLead = async (request: TLeadRequest): Promise<void> => {
+  // ...
+};
+```
+
+## Ошибки
+
+- Ожидаемые ошибки формы показывай пользователю как validation/feedback state.
+- Unexpected ошибки обрабатывай через общий observability wrapper, если он подключен.
+- Не оставляй пустые `catch`.
+
+## Формы
+
+- Для простых форм используй controlled/uncontrolled React state и browser validation, если этого достаточно.
+- Для сложной валидации можно добавить `react-hook-form` + `zod`, но не вводи их без необходимости.
+- Интерактивные элементы форм должны иметь стабильные `data-testid`.

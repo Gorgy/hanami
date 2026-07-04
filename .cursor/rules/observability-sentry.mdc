@@ -1,0 +1,157 @@
+---
+description: "Observability: политика frontend-логирования ошибок"
+globs: ["src/**/*.ts", "src/**/*.tsx"]
+alwaysApply: true
+---
+
+# Observability / Sentry правила
+
+## Цель
+
+Любой frontend-код должен либо:
+
+- явно отправлять действительно важные unexpected-ошибки в Sentry;
+- либо явно не отправлять ожидаемые ошибки по понятной причине.
+
+Это правило — единый источник истины для решений вида "нужно ли логировать эту ошибку в Sentry".
+
+## Канонический API
+
+- Если Sentry подключен в проекте, ручное логирование выноси в общий wrapper в `src/shared/lib/observability`.
+- Не импортируй Sentry SDK напрямую из feature/widget/page кода.
+- `scope` обязателен и должен описывать конкретный сценарий (`cult.lead_form.submit`, `cult.page.render` и т.п.).
+- Для долгих пользовательских или интеграционных сценариев используй общий tracing wrapper из `src/shared/lib/observability`, если он есть.
+- `captureHandledError(...)` должен получать сценарное описание: `title`, `description`, `category`, безопасные `extras` и при необходимости `tags` / `fingerprint` / `contexts`.
+- `extras` добавляй только с локально полезным техническим контекстом: id сущности, количество элементов, размер файла, длительность, попытка, причина, статус, нормализованный путь, trace id.
+- Не добавляй в `extras` PII и чувствительные данные: токены, cookies, пароли, заголовок `Authorization`, тело файла, полный текст сообщения пользователя, длинный пользовательский ввод, сырой ответ сервера с секретами.
+- Прямой `Sentry.captureException(...)` допустим только в инфраструктурных местах, где реально нужен полный контроль над payload, fingerprint, tags или extra: bootstrap, error boundary, общий слой observability.
+
+## Стандарт события
+
+Для каждого ручного события указывай:
+
+- `scope` — точный сценарий, а не общий модуль: `cult.lead_form.submit`, `cult.page.render`.
+- `category` — одна из проектных категорий: `api`, `auth`, `files`, `frontend_render`, `frontend_runtime`, `network`, `parsing`, `sse`, `storage`, `unknown`.
+- `title` — человекочитаемый заголовок проблемы, чтобы список Sentry не превращался в `Error` / `Handled frontend error`.
+- `description` — короткое техническое описание, почему событие важно и какой сценарий сломался.
+- `extras` — безопасный технический контекст без пользовательского сырья и секретов.
+
+Стандарт заголовков:
+
+- запросы: `API 5xx: METHOD /v1/path`;
+- сеть без ответа: `Network no response: METHOD /v1/path`;
+- роут: `Route error: /normalized/path`;
+- отрисовка: `Render error: <surface>`;
+- разбор данных: `Parsing error: <scope>`;
+- SSE: `SSE fatal: <connectionKind> <reason>`;
+- остальные frontend-сценарии: `Frontend error: <scope>` или более точное сценарное название.
+
+Стандартные метки:
+
+- `scope`, `category`, `route`;
+- для HTTP: `httpMethod`, `httpPath`, `httpStatus`, `traceId`;
+- для пользователя и пространства: `userId`, `spaceId`, если они уже безопасно доступны через инфраструктуру.
+
+## HTTP и API-ошибки
+
+- Общий слой запросов отвечает за обычные API-события и должен отправлять только сеть без ответа и `5xx`.
+- Штатные `4xx` (`400`, `401`, `403`, `404`, `409`, `429`) по умолчанию не отправляются в Sentry.
+- Локальный `catch` поверх общего API-слоя не должен дублировать глобальное событие.
+- `captureApiError: true` используй только если конкретный серверный сбой реально ломает пользовательский сценарий и без локального контекста событие будет бесполезным.
+- Прямые `fetch` / `axios` вне общего слоя не добавляй. Если работаешь с уже существующим прямым вызовом, он обязан следовать той же политике: логировать только сеть без ответа и `5xx`, нормализовать путь и не отправлять сырой payload.
+
+## Когда логировать в Sentry обязательно
+
+Обязательно отправляй ошибку в Sentry, если выполняется хотя бы одно из условий:
+
+- в `catch` ошибка иначе будет только залогирована локально, проглочена, заменена fallback-поведением или generic notification;
+- ошибка возникает в background/integration flow: `loader`, async side-effect, SSE/WebSocket-like hook, upload/download, browser API, parsing/formatting helper, long-running async orchestration;
+- после ошибки код делает `return`, `redirect`, silent retry, generic error state, fallback UI или recovery flow без повторного проброса ошибки вверх;
+- для этого места ошибка считается unexpected и без Sentry потеряется контекст сценария.
+- ошибка возникает в route/render boundary, markdown/diagram/rendering wrapper или другом fallback UI, где пользователь видит общее состояние ошибки;
+- ошибка в parsing/storage/file/browser API скрывается за запасным значением и иначе останется невидимой для разработки.
+
+## Когда логировать в Sentry по умолчанию нельзя
+
+Не отправляй ошибку в Sentry по умолчанию, если:
+
+- это API error, уже покрытый глобальным interceptor-ом;
+- это ожидаемая бизнес-ветка: `409`, `429`, validation/business denial, ожидаемый отказ доступа, rate limit и аналогичный штатный UX;
+- это `abort` / `cancel` / unmount-driven path;
+- ошибка намеренно используется как control flow, а не как реальная аномалия.
+- это штатный redirect, `404` / `403` route response, отсутствие доступа, отмена OAuth пользователем, refresh-token recovery, плановый SSE reconnect/retry/close.
+
+## SSE / streaming
+
+- Штатные разрывы, перезапуски, `AbortError`, `Retriable:*`, reconnect и rate limit не должны становиться отдельными проблемами Sentry.
+- Для ожидаемых внутренних причин используй именованные expected-ошибки или явные проверки, чтобы они не попадали в `captureHandledError(...)`.
+- Не отправляй сырой SSE payload, текст сообщения, полный event data или пользовательский контент.
+- Для настоящего необратимого сбоя отправляй `category: 'sse'`, заголовок `SSE fatal: <connectionKind> <reason>` и безопасный контекст: `chatId`, `connectionKind`, `reason`, `retryAttempt`, `lastEventId` / последний тип события без сырого содержимого.
+
+## Console и breadcrumb
+
+- `console.error` / `console.warn` не являются обработкой ошибки и не заменяют Sentry-решение.
+- Не добавляй отдельный перехват консоли как самостоятельные проблемы Sentry.
+- Сообщения консоли допустимы только как очищенные breadcrumbs рядом с настоящей ошибкой; `log` / `info` / `debug`, ожидаемые `4xx`, SSE-разрывы и секреты должны отфильтровываться.
+- В рабочем коде не оставляй `console.*`, кроме явно ограниченного debug/dev-only сценария.
+
+## Render / route boundaries
+
+- Route error boundary должен отправлять только неожиданные ошибки маршрута и `5xx`.
+- Redirect, `404`, `403` и ожидаемые ответы маршрутизатора не отправляй.
+- Render boundary должен давать заголовок вида `Render error: <surface>`, категорию `frontend_render`, fingerprint по поверхности и безопасный контекст без `componentStack`.
+- `componentStack` не отправляй в Sentry и не включай карту компонентов.
+
+## Безопасность данных
+
+- Не включай source maps и не добавляй загрузку исходных карт в Sentry.
+- Не включай карту компонентов и не отправляй `componentStack`.
+- Длинные строки заменяй длиной/признаком, файлы — метаданными (`size`, `type`, безопасное имя при необходимости), пользовательский текст — длиной и признаками.
+- HTTP path нормализуй: id, uuid, длинные идентификаторы и query-string не должны создавать отдельные группы.
+
+## Правило для локального catch поверх API-запроса
+
+- Если локальный `catch` только обрабатывает ожидаемую backend-ошибку и строит штатный UX, Sentry не добавляй.
+- Если в этом месте ошибка unexpected, теряется контекст сценария или локальная обработка маскирует проблему — добавляй `captureHandledError(...)`.
+- Для редких случаев, когда именно локальный API error должен уйти в Sentry намеренно, используй `captureHandledError(..., { captureApiError: true, ... })` и делай это только с явной причиной.
+
+## Запрет на silent catch
+
+Пустой `catch` или `catch`, который просто скрывает ошибку, запрещён.
+
+Для каждого `catch` должно быть одно из явных решений:
+
+- `throw` / rethrow;
+- осознанный UX handling ожидаемой ошибки;
+- `captureHandledError(...)`;
+- короткий комментарий на русском, почему ошибка ожидаемая и не должна уходить в Sentry.
+
+## Что считается хорошим решением
+
+Хорошее решение:
+
+- различает expected и unexpected error paths;
+- не дублирует глобальный interceptor;
+- не шлёт шумные бизнес-ошибки в Sentry;
+- добавляет осмысленные `scope`, `category`, `title`, `description`;
+- отправляет безопасный, но полезный технический контекст;
+- добавляет `startSentrySpan(...)` для долгих сценариев, где важна трассировка времени и места сбоя;
+- оставляет рядом локальный UX handling, если он нужен пользователю.
+
+Плохое решение:
+
+- отправляет почти каждый `catch` в Sentry без разбора;
+- оставляет `console.error(...)` как единственную реакцию на важную ошибку;
+- без причины логирует `401 -> refresh`, `409`, `429`, validation и отменённые запросы;
+- логирует `SSE connection restarted/aborted`, штатный retry или route `404/403`;
+- даёт событию заголовок `Error`, `Handled frontend error` или общий `API backend error` без сценария;
+- отправляет пользовательский текст, секреты, cookies, token, file body, `componentStack`;
+- скрывает ошибку без объяснения.
+
+## Проверка перед завершением изменения
+
+- По каждому изменённому `catch` и fallback-path есть решение: rethrow, expected UX path, `captureHandledError(...)` или короткий комментарий.
+- Для каждого нового `captureHandledError(...)` есть `scope`, `category`, `title`, `description`, безопасные `extras`.
+- Нет новых шумных событий: ожидаемые `4xx`, cancel/abort, SSE reconnect/retry, redirect/404/403.
+- Нет новых `console.error` / `console.warn` как единственной реакции на ошибку.
+- Если добавлен долгий сценарий, важная загрузка, upload/download, publish/save, login/OAuth или SSE-start/restart, добавлен `startSentrySpan(...)` с нормализованным именем и безопасными атрибутами.

@@ -1,0 +1,69 @@
+---
+description: "Роутинг: Next.js App Router, layouts, metadata, SEO"
+alwaysApply: false
+---
+# Роутинг
+
+## Next.js App Router
+
+Проект использует Next.js App Router.
+
+```text
+src/app/
+  layout.tsx
+  page.tsx
+  globals.css
+  not-found.tsx
+  error.tsx
+```
+
+`src/app` отвечает за routing, layout, metadata и route-level files. Содержательную композицию крупных экранов выноси в FSD-слои (`pages`, `widgets`, `features`), если route file перестает быть тонким.
+
+## Route files
+
+- `page.tsx` должен быть тонкой точкой входа маршрута.
+- `layout.tsx` задает общий каркас и метаданные уровня маршрута.
+- `error.tsx` является client component и должен содержать понятный fallback.
+- `not-found.tsx` используется для 404.
+- `loading.tsx` добавляй только если есть реальная async-загрузка, а не на будущее.
+
+Next.js требует `default export` в route files. Это допустимое исключение из общего правила named exports.
+
+## Metadata и SEO
+
+Для публичных страниц обязательно:
+
+- задавать `metadata` или `generateMetadata`;
+- title и description должны быть конкретными, а не generic;
+- Open Graph/Twitter metadata добавлять для ключевых страниц;
+- использовать semantic HTML и корректную иерархию heading;
+- изображениям задавать `alt`;
+- контент, важный для SEO, должен быть доступен в HTML, а не появляться только после client-side effect.
+
+```typescript
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'CULT',
+  description: '...',
+};
+```
+
+## Server и Client Components
+
+- По умолчанию используй Server Components.
+- Добавляй `'use client'` только если компоненту нужны event handlers, local state, effects, browser API или Radix/shadcn interactive primitive.
+- Client Components должны быть как можно ниже по дереву.
+- Не переносить всю страницу в client component ради одного интерактива.
+
+## Навигация
+
+- Для внутренних ссылок используй `next/link`.
+- Для активного состояния навигации в client component используй `usePathname`.
+- URL-строки устойчивых маршрутов можно вынести в `src/shared/config/routes.ts`, если маршрутов становится больше одного-двух.
+
+## Данные
+
+- Для статичного лендинга предпочитай static rendering.
+- Для будущих динамических данных используй server-side fetch в Server Components или Route Handlers.
+- Client-side data fetching добавляй только для сценариев, которым нужен интерактивный runtime update.

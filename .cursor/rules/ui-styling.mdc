@@ -1,0 +1,113 @@
+---
+description: "UI и стилизация: shadcn/ui, Radix UI, Tailwind CSS, CSS variables"
+alwaysApply: false
+---
+# UI и стилизация
+
+## Базовый UI-стек
+
+Используй **shadcn/ui + Radix UI + Tailwind CSS** как основной подход для CULT site.
+
+- ✅ shadcn-компоненты размещай в `src/shared/ui`.
+- ✅ Radix primitives используй напрямую, если нужного shadcn-компонента нет или нужно больше контроля.
+- ✅ Стилизацию веди через Tailwind utilities, CSS variables и `tailwind.config`.
+- ✅ Для условных классов используй `cn` helper из `@shared/lib/cn`.
+- ❌ Не подключай Ant Design как базовую UI-библиотеку.
+- ❌ Не экспортируй кнопки, инпуты, карточки и другие интерактивы из Figma картинками.
+
+## shadcn/ui
+
+shadcn/ui — это локальный код компонентов, а не внешняя runtime-библиотека. После добавления компонента он становится частью `src/shared/ui` и должен соответствовать правилам проекта.
+
+```typescript
+// ✅ Правильно
+import { Button } from '@shared/ui/button';
+import { Dialog, DialogContent, DialogTrigger } from '@shared/ui/dialog';
+
+// ❌ Неправильно
+import { Button } from 'antd';
+```
+
+Правила для shadcn-компонентов:
+
+- не добавляй компонент "на будущее";
+- сохраняй доступность Radix/shadcn primitives;
+- не ломай `data-slot`, aria-атрибуты и keyboard behavior;
+- адаптируй визуальные токены под Figma через CSS variables/Tailwind theme, а не через одноразовые хаки в каждом компоненте.
+
+## Tailwind CSS
+
+Tailwind — основной способ верстки и визуального оформления.
+
+- Используй utilities для layout, spacing, typography, responsive-состояний и hover/focus states.
+- Повторяющиеся варианты компонентов оформляй через `class-variance-authority`, если это уже используется shadcn-компонентом.
+- Не создавай длинные нечитаемые `className`; если блок становится сложным, вынеси компонент, `cn(...)`-композицию или локальный CSS module.
+- Не используй arbitrary values без причины. Сначала проверь, можно ли выразить значение через дизайн-токены.
+
+```typescript
+// ✅ Правильно
+<section className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-16 md:py-24">
+  ...
+</section>
+
+// ✅ Допустимо для редкого значения из макета
+<div className="max-w-[1180px]">
+  ...
+</div>
+```
+
+## CSS variables и дизайн-токены
+
+Цвета, радиусы, шрифты и базовые размеры из Figma переноси в токены:
+
+- глобальные CSS variables — в `src/app/globals.css` или `src/shared/styles`;
+- Tailwind theme — в `tailwind.config`;
+- shadcn theme variables — в формате, совместимом с shadcn (`--background`, `--foreground`, `--primary`, `--radius` и т.д.).
+
+Не размазывай брендовые цвета по компонентам как hardcoded hex, если это устойчивый токен макета.
+
+```css
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 7%;
+  --primary: 0 0% 7%;
+  --primary-foreground: 0 0% 100%;
+  --radius: 0.5rem;
+}
+```
+
+## CSS modules
+
+CSS modules допустимы точечно, когда Tailwind ухудшает читаемость:
+
+- сложные decorative effects;
+- нестандартные grid/background маски;
+- анимации с несколькими keyframes;
+- стили, которые трудно выразить utility-классами без шума.
+
+Файлы CSS modules должны лежать рядом с компонентом и использовать `camelCase` классы.
+
+```typescript
+import styles from './HeroVisual.module.css';
+```
+
+## Responsive дизайн
+
+Адаптивная верстка должна проектироваться как отдельное состояние интерфейса.
+
+- Mobile-first по умолчанию.
+- Используй Tailwind breakpoints, согласованные с макетом.
+- Не допускай горизонтальный скролл страницы.
+- Текст должен переноситься и оставаться читаемым.
+- На мобильной ширине вторичные панели/меню открывай как overlay/drawer/sheet, а не как узкие постоянные колонки.
+
+## Inline стили
+
+Inline styles используй только для динамических значений, которые нельзя выразить через className/CSS variables.
+
+## Доступность
+
+- Сохраняй semantic HTML.
+- Интерактивы должны быть доступны с клавиатуры.
+- Для изображений добавляй осмысленный `alt`; декоративные изображения получают пустой `alt`.
+- Не удаляй aria-атрибуты, которые приходят из Radix/shadcn.

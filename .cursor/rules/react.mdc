@@ -1,0 +1,293 @@
+---
+description: "React: компоненты, хуки, паттерны, оптимизация, правила использования"
+alwaysApply: false
+---
+# React правила
+
+## Компоненты
+
+### Именование
+
+- Компоненты: `PascalCase`
+- Файлы: `PascalCase.tsx`
+- Папки: `PascalCase/`
+
+### Структура UI-компонентов (обязательное правило)
+
+- Каждый UI-компонент должен лежать в собственной папке: `ui/ComponentName/`.
+- Внутри папки компонента обязательно хранить:
+  - `ComponentName.tsx`
+  - `ComponentName.module.scss`
+- Если в `ui`-сегменте больше одного компонента, запрещено хранить их «россыпью» в одном каталоге и запрещено использовать один общий `*.module.scss` для нескольких компонентов.
+- Стили компонента должны быть инкапсулированы рядом с самим компонентом, без shared style-файла на весь набор компонентов.
+
+```text
+// ✅ Правильно
+ui/
+  ProjectHubFileEditorPanel/
+    ProjectHubFileEditorPanel.tsx
+    ProjectHubFileEditorPanel.module.scss
+  ProjectHubFileEditorTabsBar/
+    ProjectHubFileEditorTabsBar.tsx
+    ProjectHubFileEditorTabsBar.module.scss
+
+// ❌ Неправильно
+ui/
+  ProjectHubFileEditorPanel.tsx
+  ProjectHubFileEditorTabsBar.tsx
+  ProjectHubFileEditorPanel.module.scss // один файл стилей на несколько компонентов
+```
+
+Для auth и других многошаговых сценариев используй имена, которые отражают конкретное действие пользователя.
+
+- ✅ `SignUpForm`, `AcceptInviteForm`, `ResetPasswordForm`
+- ❌ `RegisterForm` для сценариев, не связанных с самостоятельной регистрацией
+
+```typescript
+// ✅ Правильно
+// LoginForm.tsx
+export const LoginForm = () => {};
+
+// ❌ Неправильно
+// LoginForm.tsx
+export const loginForm = () => {};
+```
+
+### Типизация пропсов
+
+Используй `type` для типов пропсов с префиксом `T`. Подробности в `typescript.mdc`.
+
+```typescript
+// ✅ Правильно
+type TProps = {
+  handleLoginComplete: () => void;
+  userId: NanoId;
+  isActive?: boolean;
+};
+
+export const LoginForm = ({ handleLoginComplete, userId, isActive = false }: TProps) => {
+  // ...
+};
+
+// ❌ Неправильно
+interface Props {
+  // ...
+}
+
+const LoginForm = (props: any) => {
+  // ...
+};
+```
+
+### Деструктуризация пропсов
+
+Всегда деструктурируй пропсы в параметрах функции.
+
+```typescript
+// ✅ Правильно
+export const Sidebar = ({ menuItems }: TProps) => {
+  return <Menu items={menuItems} />;
+};
+
+// ❌ Неправильно
+export const Sidebar = (props: TProps) => {
+  const { menuItems } = props;
+  return <Menu items={menuItems} />;
+};
+```
+
+### Значения по умолчанию
+
+Используй значения по умолчанию в деструктуризации для необязательных пропсов.
+
+```typescript
+// ✅ Правильно
+export const Component = ({ isActive = false, count = 0 }: TProps) => {
+  // ...
+};
+
+// ❌ Неправильно
+export const Component = ({ isActive, count }: TProps) => {
+  const active = isActive ?? false;
+  const num = count ?? 0;
+  // ...
+};
+```
+
+### Scoped Context вместо пропс-дриллинга
+
+Если данные/действия нужны в нескольких компонентах внутри одного сценария UI (`page/widget/feature`), используй локальный React Context.
+
+- ✅ Провайдер размещай как можно ближе к потребителям (минимально необходимое поддерево).
+- ✅ Context и provider размещай в `model` соответствующего слайса.
+- ❌ Не пробрасывай транзитом 5+ связанных пропсов через 2+ промежуточных компонента.
+- ❌ Не добавляй внешний state manager для локального UI-сценария.
+
+Используй обычный `props`, если связь прямолинейная (родитель -> 1-2 ребенка) и нет транзитной передачи через цепочку.
+
+#### Минимальный шаблон
+
+По умолчанию используй `createContext + custom hook`.
+
+```typescript
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+
+type TPanelState = {
+  search: string;
+  setSearch: (value: string) => void;
+};
+
+const PanelContext = createContext<TPanelState | null>(null);
+
+export const PanelProvider = ({ children }: { children: ReactNode }) => {
+  const [search, setSearch] = useState('');
+  const value = useMemo(() => ({ search, setSearch }), [search]);
+
+  return <PanelContext.Provider value={value}>{children}</PanelContext.Provider>;
+};
+
+export const usePanelContext = () => {
+  const value = useContext(PanelContext);
+
+  if (!value) {
+    throw new Error('usePanelContext must be used within PanelProvider');
+  }
+
+  return value;
+};
+```
+
+Не вводи context, если props остаются простыми и прямыми.
+
+### Factory-first рендер режимов (обязательное правило)
+
+Для UI с несколькими бизнес-сценариями (auth flow, onboarding flow, wizard, состояния виджета) используй `Factory + map` как **дефолтный и обязательный** подход.
+
+**Обязательно применять**, если:
+- уже есть 2+ режима;
+- режимы затрагивают структуру экрана (форма, действия, подписи, футер), а не только один текст;
+- сценарий потенциально расширяется (`login/signUp/recovery/acceptInvite` и т.д.).
+
+**Допустимые исключения**:
+- guard-блоки, не связанные с выбором режима (`isLoading`, `error`, `notFound`);
+- одноразовый бинарный рендер без планов расширения (и это явно подтверждено в задаче).
+
+**Запрещено**:
+- цепочки `if/else if` по `mode` для рендера форм/экранов;
+- вложенные тернарные выражения в JSX для выбора сценария;
+- дублировать проверки одного и того же `mode` в разных местах одного компонента (`title`, `form`, `actions` по отдельности).
+
+**Требуемая структура**:
+1. `enum` режимов в `model/constants`.
+2. словарь `mode -> component` в отдельной фабрике (`*Factory.tsx`).
+3. словарь `mode -> uiConfig` (`titleKey`, `submitKey`, `secondaryAction`, `showProviders` и т.д.).
+4. родительская страница хранит только текущий режим и обработчики переключения.
+5. новый режим добавляется через `enum + maps + новый feature-слайс`, без переписывания основной JSX-структуры страницы.
+
+```typescript
+enum EAuthMode {
+  LOGIN = 'login',
+  SIGN_UP = 'sign_up',
+  RECOVERY = 'recovery',
+}
+
+type TAuthFormsProps = {
+  onLoginComplete: () => void;
+  onSignUpComplete: () => void;
+  onRecoveryComplete: () => void;
+};
+
+type TAuthModeComponent = ComponentType<TAuthFormsProps>;
+
+const authFormComponents: Record<EAuthMode, TAuthModeComponent | null> = {
+  [EAuthMode.LOGIN]: LoginForm,
+  [EAuthMode.SIGN_UP]: SignUpForm,
+  [EAuthMode.RECOVERY]: RecoveryRequestForm,
+};
+
+const authModeUiConfig: Record<EAuthMode, { titleKey: string; showProviders: boolean }> = {
+  [EAuthMode.LOGIN]: { titleKey: 'cult.auth.login_title', showProviders: true },
+  [EAuthMode.SIGN_UP]: { titleKey: 'cult.auth.sign_up_title', showProviders: false },
+  [EAuthMode.RECOVERY]: { titleKey: 'cult.auth.recovery_title', showProviders: false },
+};
+
+export const AuthFormFactory = ({ mode, ...props }: { mode: EAuthMode } & TAuthFormsProps) => {
+  const Component = authFormComponents[mode];
+  if (!Component) {
+    return null;
+  }
+
+  return <Component {...props} />;
+};
+```
+
+### Map вместо условий для статусов и backend-кодов
+
+Для отображения текста/конфига по статусу (например, статусы токена, коды валидации invite/reset) используй словарь `status/code -> config/key`, а не цепочки `if/else`.
+
+### useMemo
+
+Используй `useMemo` только для дорогих вычислений или объектов для зависимостей.
+
+### useCallback
+
+Используй `useCallback` только когда действительно нужна стабильная ссылка:
+
+- ✅ функция передается в дочерние компоненты;
+- ✅ функция используется в зависимостях других memoized-конструкций;
+- ❌ не оборачивай локальные функции «на всякий случай».
+
+### JSX обработчики (обязательное правило)
+
+- Не объявляй анонимные обработчики прямо в JSX (`onClick={() => ...}`, `onClose={() => ...}`, `onSubmit={async (...) => ...}`).
+- Выноси обработчики в именованные `handle*` функции до `return`.
+- JSX должен оставаться декларативным описанием UI, а не местом, где собирается логика обработчиков.
+
+### Side-effects и `useEffect` (обязательное правило)
+
+Для сетевых side-effects в `pages/features`:
+
+- ✅ Держи `useEffect` максимально декларативным: guard + запуск side-effect.
+- ✅ Если обработчик используется только в одном эффекте, объявляй его прямо внутри `useEffect`.
+- ✅ Выноси обработчик в `useCallback` только если он реально переиспользуется или нужна стабильная ссылка.
+- ✅ Для бизнес-сетевых операций предпочитай `async/await` в `try/catch`.
+- ✅ `.then/.catch` допустимы для локальных коротких цепочек (например, `form.validateFields({ validateOnly: true })`).
+- ❌ Не делай callback `useEffect` асинхронным (`useEffect(async () => ...)`).
+- ❌ Не используй `void someAsyncCall()` для подавления промиса.
+- ❌ Не используй `useRef`-флаги (`isRequestSent`, `isMounted`), чтобы «обмануть» повторные вызовы эффекта.
+
+Если нужен одноразовый запуск:
+- используй корректные условия запуска (наличие входных данных),
+- либо переноси действие в event-handler, Server Component, Server Action или Route Handler.
+
+## API и Router хуки
+
+Правила по API и роутеру не дублируем здесь:
+
+- API/state: `api-state-management.mdc`
+- Next routing/query-параметры: `routing.mdc`
+
+## Оптимизация
+
+### React.memo
+
+Используй `React.memo` для тяжелых компонентов, которые часто ререндерятся.
+
+```typescript
+// ✅ Правильно - компонент часто ререндерится с теми же пропсами
+export const ExpensiveComponent = React.memo(({ data }: TProps) => {
+  // Тяжелые вычисления
+  return <div>{/* ... */}</div>;
+});
+```
+
+## Обработка событий
+
+Типизируй обработчики событий через типы библиотек если это возможно:
+
+```typescript
+// ✅ Правильно
+const handleChangeLocale: SelectProps['onChange'] = (e) => {
+  setLang(e as ELocale);
+};
+```

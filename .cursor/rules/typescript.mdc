@@ -1,0 +1,215 @@
+---
+description: "TypeScript: конфигурация, типизация, именование типов, функции, экспорты"
+globs: ["src/**/*.ts", "src/**/*.tsx"]
+alwaysApply: true
+---
+
+# TypeScript правила
+
+## Типизация
+
+### Типы vs Интерфейсы
+
+- `type` - для типов бизнес-логики
+- `interface` - только для расширения библиотечных типов
+
+```typescript
+// ✅ Правильно - типы для бизнес-логики
+type TSession = {
+  accessToken: string;
+};
+
+type TSessionEntity = {
+  userData: TUser | null;
+};
+
+// ✅ Правильно - interface для расширения библиотечных типов
+interface IFormProps extends FormProps {
+  customProp: string;
+}
+
+// ❌ Неправильно - interface для простых типов
+interface IUser {
+  name: string;
+}
+```
+
+### Базовые типы проекта
+
+Если в проекте объявлены доменные primitive-типы, используй их вместо голых `string`:
+
+- `NanoId` - для идентификаторов
+- `DateTimeString` - для строк с датой и временем
+- `Email` - для email адресов
+
+```typescript
+// ✅ Правильно - используй типы из shared-app-kernel
+type TUserProfile = {
+  id: NanoId;
+  email: Email;
+  createdAt: DateTimeString;
+};
+
+const getUserById = (userId: NanoId): Promise<User> => {
+  // ...
+};
+
+// ❌ Неправильно - примитивы вместо доменных типов
+type TUserProfile = {
+  id: string;
+  email: string;
+  createdAt: string;
+};
+
+const getUserById = (userId: string): Promise<{ name: string }> => {
+  // ...
+};
+```
+
+### Именование
+
+- **Типы**: префикс `T` (`TUser`, `TSession`, `TProps`)
+- **Интерфейсы**: префикс `I` (`IFormProps`)
+- **Enum**: префикс `E` (`ELocale`)
+
+```typescript
+// ✅ Правильно
+type TUser = { id: NanoId; email: string };
+type TProps = { userId: NanoId };
+type TFormType = TAuthRequest;
+enum ELocale { EN = 'en', RU = 'ru' };
+
+// ❌ Неправильно
+type User = {};
+type Props = {};
+type formType = {};
+enum Locale {};
+```
+
+### Импорт типов
+
+Используй `import type` для импорта только типов:
+
+```typescript
+// ✅ Правильно
+import type { TUser, TSession } from '@entities/session';
+import type { Metadata } from 'next';
+
+// Можно смешивать
+import { Button, type TButtonProps } from '@shared/ui/button';
+import { useAuthMutation, type TAuthRequest } from '@entities/session';
+
+// ❌ Неправильно
+import { TUser, TSession } from '@entities/session';
+```
+
+### Типизация событий
+
+Типизируй обработчики событий через типы библиотек.
+
+```typescript
+// ✅ Правильно
+const handleChangeLocale: SelectProps['onChange'] = (e) => {
+  setLang(e as ELocale);
+};
+
+const handleMenuItemClick = ({ key }: { key: string }) => {
+  navigate(key);
+};
+
+// ❌ Неправильно
+const handleChange = (e: any) => {
+  // ...
+};
+```
+
+## Типизация функций
+
+Для React-компонентов и локальных обработчиков внутри компонента возвращаемый тип можно не писать, если он очевиден из контекста.
+
+```typescript
+// ✅ Правильно
+export const getUserData = async (id: NanoId): Promise<TUser> => {
+  // ...
+};
+
+// ❌ Неправильно
+export const userDataLoader = async (dispatch) => {
+  // ...
+};
+```
+
+## Экспорты
+
+### Именованные экспорты
+
+Используй именованные экспорты вместо default.
+
+```typescript
+// ✅ Правильно
+export const LoginForm = () => {};
+export const getUserData = () => {};
+export type { TUser, TSession };
+export { useAuthMutation };
+
+// ❌ Неправильно
+export default LoginForm;
+```
+
+Исключение: route files Next.js (`page.tsx`, `layout.tsx`, `error.tsx`, `loading.tsx`, `not-found.tsx`) используют `default export`, потому что это требует framework.
+
+### Экспорт типов
+
+Используй `export type` для типов. Можно смешивать: `export { useAuthMutation, type TAuthRequest }`.
+
+```typescript
+// ✅ Правильно
+export type { TUser, TSession, TAuthRequest };
+
+// Можно смешивать значения и типы
+export { useAuthMutation, type TAuthRequest } from './api/sessionApi';
+
+// ❌ Неправильно
+export { TUser, TSession };
+```
+
+## Дженерики
+
+Используй дженерики для переиспользуемых типов.
+
+```typescript
+// ✅ Правильно
+type TUserList<T extends EUserEntityType> = {
+  id: NanoId;
+  type: T;
+  name: string;
+};
+
+export const userListApi = baseApi.injectEndpoints({
+  endpoints: (build) => ({
+    userList: build.query<TUserList<EUserEntityType>[], TUserListRequest>({
+      // ...
+    }),
+  }),
+});
+```
+
+## Обработка null и undefined
+
+Благодаря `strictNullChecks` всегда проверяй null/undefined. Используй optional chaining (`?.`) и nullish coalescing (`??`).
+
+```typescript
+// ✅ Правильно
+const userData = getCookieAccessToken();
+
+if (userData) {
+  // userData гарантированно не null/undefined
+  processUserData(userData);
+}
+
+// ✅ Правильно - использование optional chaining
+const userName = userData?.name ?? 'Unknown';
+
+// ❌ Неправильно
+const userName = userData.name; // Может быть ошибка если userData null
+```

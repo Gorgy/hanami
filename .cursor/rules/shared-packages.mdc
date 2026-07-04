@@ -1,0 +1,44 @@
+---
+description: "Работа с UI-пакетами и shared-модулями Next.js проекта"
+globs: ["src/**/*.ts", "src/**/*.tsx"]
+alwaysApply: true
+---
+
+# Shared packages и локальные модули
+
+## UI
+
+Основной UI-стек проекта:
+
+```typescript
+import { Button } from '@shared/ui/button';
+import { Dialog, DialogContent, DialogTrigger } from '@shared/ui/dialog';
+import { cn } from '@shared/lib/cn';
+```
+
+- shadcn/ui компоненты размещай в `src/shared/ui`.
+- Radix primitives можно использовать напрямую внутри `shared/ui` или конкретного feature/widget, если shadcn-компонент не покрывает задачу.
+- Не импортируй Ant Design (`antd`, `@ant-design/icons`) без отдельного согласования.
+- Иконки по умолчанию бери из `lucide-react`, если макет не требует уникальную кастомную иконку.
+
+## Assets
+
+```typescript
+import logo from '@assets/logo.svg';
+```
+
+- Изображения и статические ассеты храни в `src/assets` или `public`, в зависимости от способа использования.
+- Для изображений в UI предпочитай `next/image`.
+- SVG-иконки, которые должны менять цвет, нормализуй под `currentColor`.
+
+## Helpers
+
+Общие helpers размещай по назначению:
+
+```text
+src/shared/lib/cn.ts
+src/shared/lib/formatDate.ts
+src/shared/config/site.ts
+```
+
+Не создавай `shared/types`, `shared/utils` и другие папки-свалки. Типы держи рядом с кодом, который их использует.
