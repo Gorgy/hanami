@@ -16,14 +16,14 @@ export const PricingSection = () => (
 
           <div className="mt-5 flex-1 space-y-5">
             {item.sections.map((section) => (
-              <section key={section.title}>
+              <div key={section.title}>
                 <h4 className="text-lg font-semibold leading-6 text-cult-accent">{section.title}</h4>
                 <ul className="mt-2 list-disc space-y-1.5 pl-5 text-base leading-6">
                   {section.items.map((entry) => (
                     <li key={entry}>{entry}</li>
                   ))}
                 </ul>
-              </section>
+              </div>
             ))}
           </div>
 
