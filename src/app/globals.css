@@ -11,6 +11,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "NauryzRedKeds";
+  src: url("../assets/fonts/nauryzredkeds.ttf") format("truetype");
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0e1014;
@@ -22,6 +28,7 @@
   --cult-footer: #e8e8e8;
   --font-jost: Jost, Avenir Next, Montserrat, Inter, Arial, sans-serif;
   --font-display: var(--font-jost);
+  --font-nauryz: NauryzRedKeds, var(--font-jost);
 }
 
 * {
