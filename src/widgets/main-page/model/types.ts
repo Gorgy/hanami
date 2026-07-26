@@ -16,7 +16,7 @@ export type TPricingSection = {
 
 export type TPricingPackage = {
   title: string;
-  intro?: string;
+  intro?: string[];
   sections: TPricingSection[];
   price: string;
 };

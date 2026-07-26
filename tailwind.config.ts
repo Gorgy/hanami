@@ -23,6 +23,7 @@ const config: Config = {
       },
       maxWidth: {
         page: '1280px',
+        pageWide: '1920px',
       },
     },
   },

@@ -1,3 +1,12 @@
+@import '@fontsource/jost/400.css';
+@import '@fontsource/jost/500.css';
+@import '@fontsource/jost/700.css';
+@import '@fontsource/jost/700-italic.css';
+@import '@fontsource/jost/800.css';
+@import '@fontsource/jost/900.css';
+@import 'swiper/css';
+@import 'swiper/css/pagination';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -40,4 +49,26 @@ a {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+.pricing-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.pricing-swiper .swiper-pagination {
+  bottom: 0;
+}
+
+.pricing-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: var(--cult-muted);
+  opacity: 0.45;
+}
+
+.pricing-swiper .swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--cult-accent);
+  opacity: 1;
 }
