@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@shared/ui/button";
 
 import { siteNavItems } from "../../model/content";
+import { MobileNavigation } from "../MobileNavigation/MobileNavigation";
 
 export const Header = () => (
   <header className="sticky top-0 z-30 bg-white">
@@ -33,12 +34,16 @@ export const Header = () => (
 
       <Button
         asChild
-        className="ml-auto h-[26px] w-[126px] shrink-0 px-0 text-xs normal-case md:absolute md:right-[3.515625%] md:top-[7px]"
+        className="ml-auto h-[26px] w-[126px] shrink-0 px-0 text-xs md:absolute md:right-[3.515625%] md:top-[7px]"
         data-testid="site-header-cta-button"
         size="sm"
       >
         <a href="#contact">Обсудить проект</a>
       </Button>
+
+      <div className="ml-2 flex md:hidden">
+        <MobileNavigation />
+      </div>
     </div>
   </header>
 );

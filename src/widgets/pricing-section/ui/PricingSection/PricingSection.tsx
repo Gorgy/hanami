@@ -5,8 +5,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { Button } from '@shared/ui/button';
 
-import { pricingPackages } from '../../model/content';
-import type { TPricingPackage } from '../../model/types';
+import { pricingPackages } from "../../model/content";
+import type { TPricingPackage } from "../../model/types";
 
 type TPricingCardProps = {
   item: TPricingPackage;
@@ -16,7 +16,7 @@ type TPricingCardProps = {
 };
 
 const PricingCard = ({ item, index, variant, className = '' }: TPricingCardProps) => (
-  <article className={`flex flex-col rounded-[37px] bg-cult-surface px-6 py-[27px] text-cult-slate ${className}`}>
+  <article className={`flex flex-col rounded-[37px] bg-white px-6 py-[27px] text-cult-slate ${className}`}>
     <h3 className="text-[32px] font-bold leading-[31px]">{item.title}</h3>
     {item.intro ? (
       <div className="mt-[9px] space-y-[9px] text-lg leading-[22px]">
@@ -44,7 +44,7 @@ const PricingCard = ({ item, index, variant, className = '' }: TPricingCardProps
     <Button
       asChild
       className="mt-8 h-10 w-[208px] min-w-[208px] shrink-0 self-center whitespace-nowrap px-0 text-sm uppercase"
-      data-testid={`main-pricing-${variant}-${index + 1}-cta-button`}
+      data-testid={`pricing-section-${variant}-${index + 1}-cta-button`}
     >
       <a href="mailto:raduzhnaya.el@gmail.com">Обсудить проект</a>
     </Button>
@@ -52,7 +52,7 @@ const PricingCard = ({ item, index, variant, className = '' }: TPricingCardProps
 );
 
 export const PricingSection = () => (
-  <section className="bg-white px-6 pb-16 xl:px-0" id="services">
+  <section className="bg-cult-surface px-6 pb-16 pt-8 xl:px-0 xl:pt-[34px]" id="services">
     <div className="sr-only">
       <h2>
         Пакеты услуг
@@ -69,7 +69,7 @@ export const PricingSection = () => (
       {pricingPackages.map((item, index) => (
         <SwiperSlide className="!h-auto" key={item.title}>
           <PricingCard
-            className="mx-auto h-full max-w-[380px]"
+            className="mx-auto h-full min-h-[820px] max-w-[380px]"
             index={index}
             item={item}
             variant="slider"
@@ -81,7 +81,7 @@ export const PricingSection = () => (
     <div className="mx-auto hidden max-w-page grid-cols-3 items-stretch gap-[25px] px-11 xl:grid">
       {pricingPackages.map((item, index) => (
         <PricingCard
-          className="h-full"
+          className="h-full min-h-[820px]"
           index={index}
           item={item}
           key={item.title}

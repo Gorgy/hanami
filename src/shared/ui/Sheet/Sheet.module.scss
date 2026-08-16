@@ -1,0 +1,50 @@
+.overlay {
+  &[data-state='open'] {
+    animation: fade-in 180ms ease-out;
+  }
+
+  &[data-state='closed'] {
+    animation: fade-out 150ms ease-in;
+  }
+}
+
+.content {
+  &[data-state='open'] {
+    animation: slide-in 220ms ease-out;
+  }
+
+  &[data-state='closed'] {
+    animation: slide-out 180ms ease-in;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .content {
+    animation-duration: 1ms !important;
+  }
+}

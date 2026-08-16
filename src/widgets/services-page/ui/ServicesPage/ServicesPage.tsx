@@ -1,7 +1,7 @@
 import { Footer, Header } from "@widgets/site-layout";
+import { PricingSection } from "@widgets/pricing-section";
 
 import { IntroSection } from "../IntroSection/IntroSection";
-import { PackagesSection } from "../PackagesSection/PackagesSection";
 import { ServicesAccordion } from "../ServicesAccordion/ServicesAccordion";
 
 export const ServicesPage = () => (
@@ -10,7 +10,7 @@ export const ServicesPage = () => (
     <main className="min-h-screen bg-cult-surface">
       <IntroSection />
       <ServicesAccordion />
-      <PackagesSection />
+      <PricingSection />
     </main>
     <Footer id="contact" />
   </>

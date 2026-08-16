@@ -1,8 +1,8 @@
 import { Footer, Header } from "@widgets/site-layout";
+import { PricingSection } from "@widgets/pricing-section";
 
 import { BottomCta } from "../BottomCta/BottomCta";
 import { Hero } from "../Hero/Hero";
-import { PricingSection } from "../PricingSection/PricingSection";
 import { ProcessSection } from "../ProcessSection/ProcessSection";
 import { TrustSection } from "../TrustSection/TrustSection";
 
