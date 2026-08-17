@@ -5,8 +5,8 @@ import { cn } from '@shared/lib/cn';
 import { trustCards } from '../../model/content';
 
 export const TrustSection = () => (
-  <section className="bg-white px-6 py-14 md:px-0 md:pb-24 md:pt-6" id="cases">
-    <div className="relative mx-auto max-w-page">
+  <section className="w-full bg-white px-6 py-14 md:pb-24 md:pt-6 xl:px-0" id="cases">
+    <div className="container relative">
       <div className="mx-auto max-w-[860px] text-center">
         <h2 className="text-[29px] font-bold uppercase leading-10 text-cult-accent">
           Почему мне доверяют?

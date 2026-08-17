@@ -1,0 +1,28 @@
+.main {
+  background: var(--cult-surface);
+  color: var(--cult-slate);
+}
+
+.introImage,
+.workImage,
+.resultImage {
+  object-fit: cover;
+}
+
+.introImage {
+  object-position: top;
+}
+
+.resultImage {
+  object-position: var(--result-image-position);
+}
+
+.metrics {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .metrics {
+    grid-template-columns: repeat(var(--metric-columns), minmax(0, 1fr));
+  }
+}

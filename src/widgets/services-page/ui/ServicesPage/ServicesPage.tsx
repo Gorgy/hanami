@@ -7,7 +7,7 @@ import { ServicesAccordion } from "../ServicesAccordion/ServicesAccordion";
 export const ServicesPage = () => (
   <>
     <Header />
-    <main className="min-h-screen bg-cult-surface">
+    <main className="min-h-screen w-full bg-cult-surface">
       <IntroSection />
       <ServicesAccordion />
       <PricingSection />

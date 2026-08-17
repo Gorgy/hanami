@@ -25,10 +25,10 @@ const VkIcon = () => (
 
 export const Footer = ({ id }: TProps) => (
   <footer
-    className="bg-cult-footer px-6 py-8 xl:h-[174px] xl:px-0 xl:py-0"
+    className="w-full bg-cult-footer px-6 py-8 xl:h-[174px] xl:px-0 xl:py-0"
     id={id}
   >
-    <div className="relative mx-auto max-w-pageWide md:grid md:grid-cols-[220px_minmax(0,1fr)_minmax(260px,340px)] md:gap-8 xl:block xl:h-full">
+    <div className="relative mx-auto w-full md:grid md:grid-cols-[220px_minmax(0,1fr)_minmax(260px,340px)] md:gap-8 xl:block xl:h-full">
       <div className="xl:absolute xl:left-[3.75%] xl:top-[15px]">
         <p className="text-[41px] font-bold italic leading-none text-cult-ink">
           Ханами
@@ -61,7 +61,7 @@ export const Footer = ({ id }: TProps) => (
           <Link
             className="transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
             data-testid="site-footer-requisites-link"
-            href="/rekviziti"
+            href="/details"
           >
             Реквизиты
           </Link>

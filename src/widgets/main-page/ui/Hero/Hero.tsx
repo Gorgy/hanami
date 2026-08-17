@@ -12,8 +12,8 @@ const nauryzRedKeds = localFont({
 });
 
 export const Hero = () => (
-  <section className="bg-cult-ink text-white" id="about">
-    <div className="relative mx-auto min-h-[calc(100svh-40px)] max-w-pageWide overflow-hidden px-6 py-16 md:px-0 md:py-0">
+  <section className="w-full bg-cult-ink text-white" id="about">
+    <div className="relative mx-auto min-h-[calc(100svh-40px)] w-full overflow-hidden px-6 py-16 md:px-0 md:py-0">
       <div className="relative z-10 md:absolute md:left-[3.28125%] md:top-[34.3%] md:w-[clamp(486px,38vw,680px)]">
         <h1
           className={cn(

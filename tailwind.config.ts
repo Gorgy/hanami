@@ -3,6 +3,9 @@ import type { Config } from 'tailwindcss';
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
+    container: {
+      center: true,
+    },
     extend: {
       colors: {
         cult: {
@@ -19,11 +22,8 @@ const config: Config = {
       },
       fontFamily: {
         display: ['var(--font-display)', 'var(--font-jost)', 'sans-serif'],
+        nauryz: ['var(--font-nauryz)', 'var(--font-jost)', 'sans-serif'],
         sans: ['var(--font-jost)', 'sans-serif'],
-      },
-      maxWidth: {
-        page: '1280px',
-        pageWide: '1920px',
       },
     },
   },

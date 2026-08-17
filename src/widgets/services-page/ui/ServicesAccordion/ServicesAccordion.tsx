@@ -51,6 +51,7 @@ const renderExpandedBlock = (block: TServiceExpandedBlock) => {
 export const ServicesAccordion = () => (
   <Accordion
     aria-label="Основные направления услуг"
+    className="w-full"
     collapsible
     type="single"
   >
@@ -60,7 +61,7 @@ export const ServicesAccordion = () => (
       return (
         <AccordionItem
           className={cn(
-            "group border-b border-cult-slate/70 px-6 py-10 text-cult-slate transition-colors duration-200 hover:bg-cult-accent hover:text-white md:px-12 md:py-12",
+            "group border-b border-cult-slate/70 px-6 py-10 text-cult-slate transition-colors duration-200 hover:bg-cult-accent hover:text-white md:px-12 md:py-12 xl:px-0",
             "data-[state=open]:bg-cult-accent data-[state=open]:py-12 data-[state=open]:text-white md:data-[state=open]:py-14",
           )}
           key={item.id}
@@ -68,7 +69,7 @@ export const ServicesAccordion = () => (
         >
           <AccordionTrigger
             className={cn(
-              "mx-auto grid w-full max-w-page gap-8 text-left transition-[min-height] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent md:grid-cols-[1.1fr_0.9fr_72px] md:items-center md:min-h-[170px]",
+              "container grid gap-8 text-left transition-[min-height] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent md:grid-cols-[1.1fr_0.9fr_72px] md:items-center md:min-h-[170px]",
               "data-[state=open]:md:min-h-[300px]",
             )}
             data-testid={getAccordionButtonTestId(item.id)}
@@ -98,7 +99,7 @@ export const ServicesAccordion = () => (
           {expandedContent ? (
             <AccordionContent
               className={cn(
-                "mx-auto max-w-page transition-[opacity,margin] duration-200 data-[state=closed]:mt-0 data-[state=closed]:opacity-0 data-[state=open]:mt-8 data-[state=open]:opacity-100",
+                "container transition-[opacity,margin] duration-200 data-[state=closed]:mt-0 data-[state=closed]:opacity-0 data-[state=open]:mt-8 data-[state=open]:opacity-100",
               )}
             >
               <div className="grid gap-8 md:grid-cols-[350px_1fr] md:items-start">

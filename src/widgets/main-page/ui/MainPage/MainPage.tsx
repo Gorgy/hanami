@@ -9,7 +9,7 @@ import { TrustSection } from "../TrustSection/TrustSection";
 export const MainPage = () => (
   <>
     <Header />
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen w-full bg-white">
       <Hero />
       <TrustSection />
       <ProcessSection />

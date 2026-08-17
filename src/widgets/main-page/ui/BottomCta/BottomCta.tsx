@@ -3,10 +3,10 @@ import Image from 'next/image';
 import { Button } from '@shared/ui/button';
 
 export const BottomCta = () => (
-  <section className="relative min-h-[360px] overflow-hidden xl:min-h-[416px]" id="contact">
+  <section className="relative min-h-[360px] w-full overflow-hidden xl:min-h-[416px]" id="contact">
     <Image alt="" className="object-cover" fill sizes="100vw" src="/images/main/bottom-cta-design.jpg" />
     <div className="absolute inset-0 bg-black/35" />
-    <div className="relative z-10 mx-auto flex min-h-[360px] max-w-page flex-col justify-center px-6 py-14 text-white md:px-10 xl:min-h-[416px] xl:px-[130px] xl:py-0">
+    <div className="container relative z-10 flex min-h-[360px] flex-col justify-center px-6 py-14 text-white md:px-10 xl:min-h-[416px] xl:px-[130px] xl:py-0">
       <div className="max-w-[558px]">
         <h2 className="text-[34px] font-extrabold leading-[38px]">
           Каждый бизнес заслуживает того, чтобы его замечали

@@ -52,7 +52,7 @@ const PricingCard = ({ item, index, variant, className = '' }: TPricingCardProps
 );
 
 export const PricingSection = () => (
-  <section className="bg-cult-surface px-6 pb-16 pt-8 xl:px-0 xl:pt-[34px]" id="services">
+  <section className="w-full bg-cult-surface px-6 pb-16 pt-8 xl:px-0 xl:pt-[34px]" id="services">
     <div className="sr-only">
       <h2>
         Пакеты услуг
@@ -78,7 +78,7 @@ export const PricingSection = () => (
       ))}
     </Swiper>
 
-    <div className="mx-auto hidden max-w-page grid-cols-3 items-stretch gap-[25px] px-11 xl:grid">
+    <div className="container hidden grid-cols-3 items-stretch gap-[25px] px-11 xl:grid">
       {pricingPackages.map((item, index) => (
         <PricingCard
           className="h-full min-h-[820px]"
