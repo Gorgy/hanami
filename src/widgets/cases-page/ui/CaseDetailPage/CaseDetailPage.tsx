@@ -49,11 +49,11 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
       <div className={cn('w-full px-6 pb-10 md:pb-[29px] xl:px-0', styles.caseBody)}>
         <section
           className={cn(
-            'container grid items-start gap-8 md:grid-cols-[minmax(0,624px)_minmax(0,1fr)] md:gap-[13px]',
+            'container grid items-start gap-8 lg:grid-cols-2 xl:mx-0 xl:w-full xl:max-w-none xl:grid-cols-[minmax(0,624fr)_minmax(0,479fr)] xl:gap-[34px] xl:px-12',
             caseDetail.introLayoutClassName,
           )}
         >
-          <div className="text-[17px] leading-[1.24] md:text-[18px]">
+          <div className="order-2 text-[17px] leading-[1.24] md:text-[18px] lg:order-1">
             <h2 className="mb-[10px] text-[21px] font-bold leading-tight md:text-[22px]">
               {caseDetail.introTitle}
             </h2>
@@ -66,10 +66,10 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
 
           <div
             className={cn(
-              'relative mx-auto w-full max-w-[520px]',
+              'relative order-1 mx-auto w-full max-w-[520px] lg:order-2',
               caseDetail.introMediaVariant === 'pair'
-                ? 'grid grid-cols-2 gap-[11px] md:max-w-[479px]'
-                : 'aspect-[442/324] md:max-w-[442px]',
+                ? 'grid grid-cols-2 gap-[11px] md:max-w-[479px] xl:max-w-none'
+                : 'aspect-[442/324] md:max-w-[442px] xl:max-w-none',
               caseDetail.introMediaClassName,
             )}
           >
@@ -96,14 +96,14 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
 
         <section
           className={cn(
-            'container mt-8 grid items-start gap-8 md:grid-cols-[minmax(0,627px)_minmax(0,1fr)] md:gap-[57px]',
+            'container mt-8 grid items-start gap-8 lg:grid-cols-2 xl:mx-0 xl:w-full xl:max-w-none xl:grid-cols-[minmax(0,627fr)_minmax(0,452fr)] xl:gap-[57px] xl:px-12',
             caseDetail.workLayoutClassName,
             caseDetail.workMarginClassName,
           )}
         >
           <div
             className={cn(
-              'order-2 relative min-h-[320px] w-full overflow-hidden md:order-1 md:h-[334px]',
+              'order-1 relative min-h-[320px] w-full overflow-hidden md:h-[334px]',
               caseDetail.workImage.containerClassName,
             )}
           >
@@ -111,12 +111,12 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
               alt={caseDetail.workImage.alt}
               className={cn(styles.workImage, caseDetail.workImage.className)}
               fill
-              sizes="(min-width: 768px) 627px, calc(100vw - 48px)"
+              sizes="(min-width: 1024px) 627px, calc(100vw - 48px)"
               src={caseDetail.workImage.src}
             />
           </div>
 
-          <div className="order-1 text-[17px] leading-[1.24] md:order-2 md:pt-0 md:text-[18px]">
+          <div className="order-2 text-[17px] leading-[1.24] md:pt-0 md:text-[18px]">
             <h2 className="mb-[10px] text-[21px] font-bold leading-tight md:text-[22px]">
               {caseDetail.workTitle}
             </h2>

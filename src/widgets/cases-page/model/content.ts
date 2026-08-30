@@ -162,6 +162,8 @@ export const caseDetails: Record<string, TCaseDetail> = {
         alt: 'Оформление сообщества стоматологической клиники Элоиса',
       },
     ],
+    introLayoutClassName:
+      'xl:grid-cols-[minmax(0,624fr)_minmax(0,442fr)] xl:gap-[13px]',
     workTitle: 'Что было сделано',
     workGroups: [
       {
@@ -184,13 +186,13 @@ export const caseDetails: Record<string, TCaseDetail> = {
       },
     ],
     workLayoutClassName:
-      'md:grid-cols-[268px_minmax(0,594px)] md:justify-start md:gap-[53px]',
+      'xl:grid-cols-[minmax(0,268fr)_minmax(0,594fr)] xl:gap-[53px]',
     workMarginClassName: 'md:mt-[29px]',
     workImage: {
       src: '/images/cases/eloisa/reel.png',
       alt: 'Видеоконтент стоматологической клиники Элоиса',
       className: 'rounded-[32px]',
-      containerClassName: 'md:h-[477px] md:w-[268px] md:rounded-[32px]',
+      containerClassName: 'md:h-[477px] md:rounded-[32px]',
     },
     metricValueClassName: 'md:text-[20px] md:leading-[28px]',
     metrics: [
@@ -248,8 +250,9 @@ export const caseDetails: Record<string, TCaseDetail> = {
         alt: 'Сайт сети ортопедических салонов Техника здоровья',
       },
     ],
-    introLayoutClassName: 'md:grid-cols-[792px_minmax(0,1fr)] md:gap-[13px]',
-    introMediaClassName: 'md:ml-auto md:mr-0 md:max-w-[351px] md:aspect-[351/234]',
+    introLayoutClassName:
+      'xl:grid-cols-[minmax(0,792fr)_minmax(0,351fr)] xl:gap-[13px]',
+    introMediaClassName: 'aspect-[351/234] xl:max-w-none',
     workTitle: 'Над чем я работала',
     workGroups: [
       {
@@ -270,12 +273,13 @@ export const caseDetails: Record<string, TCaseDetail> = {
         ],
       },
     ],
-    workLayoutClassName: 'md:grid-cols-[512px_minmax(0,521px)] md:gap-8',
+    workLayoutClassName:
+      'xl:grid-cols-[minmax(0,512fr)_minmax(0,521fr)] xl:gap-8',
     workMarginClassName: 'md:mt-[5px]',
     workImage: {
       src: '/images/cases/health-tech/store.png',
       alt: 'Интерьер салона Техника здоровья',
-      containerClassName: 'md:h-[384px] md:w-[512px]',
+      containerClassName: 'md:h-[384px]',
     },
     metricValueClassName: 'md:text-[20px] md:leading-[28px]',
     metrics: [
