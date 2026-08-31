@@ -1,0 +1,22 @@
+.main {
+  background: var(--cult-surface);
+  color: var(--cult-slate);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.laptopPhoto {
+  object-position: center bottom;
+}
+
+.standingPhoto {
+  object-position: center;
+  transform: scale(1.095);
+}
+
+.ctaPhoto {
+  object-fit: cover;
+  object-position: center 83%;
+}
