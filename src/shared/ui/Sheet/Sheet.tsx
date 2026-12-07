@@ -32,7 +32,7 @@ export const SheetContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Закрыть меню"
-        className="absolute right-4 top-3 flex size-9 items-center justify-center text-cult-ink transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
+        className="absolute right-4 top-3 flex size-9 items-center justify-center text-cult-ink transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
         data-testid="site-mobile-menu-close-button"
         title="Закрыть меню"
       >

@@ -38,7 +38,7 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
         </h1>
         <Image
           alt={`${caseDetail.brand} — логотип`}
-          className={cn('mx-auto mt-2 h-auto max-h-[51px] w-auto max-w-[75vw]', caseDetail.logoClassName)}
+          className={cn('mx-auto mt-2 h-auto max-h-[52px] w-auto max-w-[75vw]', caseDetail.logoClassName)}
           height={caseDetail.logoHeight}
           priority
           src={caseDetail.logoSrc}
@@ -111,6 +111,7 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
               alt={caseDetail.workImage.alt}
               className={cn(styles.workImage, caseDetail.workImage.className)}
               fill
+              priority={caseDetail.workImage.priority}
               sizes="(min-width: 1024px) 627px, calc(100vw - 48px)"
               src={caseDetail.workImage.src}
             />
@@ -142,10 +143,10 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
         style={{ '--metric-columns': caseDetail.metrics.length } as CSSProperties}
       >
         {caseDetail.metrics.map((metric) => (
-          <div className="mx-auto mb-7 max-w-[310px] last:mb-0 md:mb-0" key={metric.value}>
+          <div className="mx-auto mb-7 w-full min-w-0 max-w-[310px] last:mb-0 md:mb-0" key={metric.value}>
             <p
               className={cn(
-                'font-nauryz text-[26px] font-bold uppercase leading-[1.18] text-cult-accent md:text-[32px]',
+                'break-words font-nauryz text-[clamp(22px,6.6vw,26px)] font-bold uppercase leading-[1.18] text-cult-accent-strong md:text-[32px]',
                 caseDetail.metricValueClassName,
               )}
             >

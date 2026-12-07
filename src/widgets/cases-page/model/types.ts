@@ -56,6 +56,7 @@ export type TCaseDetail = {
     alt: string;
     className?: string;
     containerClassName?: string;
+    priority?: boolean;
   };
   metrics: TCaseMetric[];
   metricValueClassName?: string;

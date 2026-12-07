@@ -8,7 +8,7 @@ export const TrustSection = () => (
   <section className="w-full bg-white px-6 py-14 md:pb-24 md:pt-6 xl:px-0" id="cases">
     <div className="container relative">
       <div className="mx-auto max-w-[860px] text-center">
-        <h2 className="text-[29px] font-bold uppercase leading-10 text-cult-accent">
+        <h2 className="text-[29px] font-bold uppercase leading-10 text-cult-accent-strong">
           Почему мне доверяют?
         </h2>
         <p className="mx-auto mt-1 max-w-[723px] text-base leading-[25px] text-cult-slate md:text-xl">

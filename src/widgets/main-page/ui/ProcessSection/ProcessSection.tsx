@@ -3,7 +3,7 @@ export const ProcessSection = () => (
     <div className="container text-center">
       <h2 className="mx-auto text-[28px] font-bold uppercase leading-[34px] text-cult-slate md:text-[34px] md:leading-[38px] xl:max-w-[1030px]">
         Напрямую интегрируемся в ваш рабочий процесс, поэтому вы можете{' '}
-        <span className="text-cult-accent">сосредоточиться на главном</span>
+        <span className="text-cult-accent-strong">сосредоточиться на главном</span>
       </h2>
     </div>
   </section>

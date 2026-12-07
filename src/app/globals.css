@@ -23,8 +23,9 @@
   --foreground: #0e1014;
   --cult-ink: #0e1014;
   --cult-slate: #0f172a;
-  --cult-muted: #94a3b8;
+  --cult-muted: #39475b;
   --cult-accent: #17aa74;
+  --cult-accent-strong: #086645;
   --cult-surface: #ededed;
   --cult-footer: #e8e8e8;
   --font-jost: Jost, Avenir Next, Montserrat, Inter, Arial, sans-serif;
@@ -64,19 +65,34 @@ a {
 }
 
 .pricing-swiper .swiper-pagination {
+  display: flex;
+  justify-content: center;
   bottom: 0;
 }
 
 .pricing-swiper .swiper-pagination-bullet {
-  width: 8px;
-  height: 8px;
-  background: var(--cult-muted);
-  opacity: 0.45;
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  background: transparent;
+  opacity: 1;
 }
 
-.pricing-swiper .swiper-pagination-bullet-active {
-  width: 22px;
+.pricing-swiper .swiper-pagination-bullet::after {
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
-  background: var(--cult-accent);
-  opacity: 1;
+  background: var(--cult-muted);
+  content: '';
+}
+
+.pricing-swiper .swiper-pagination-bullet-active::after {
+  width: 22px;
+  background: var(--cult-accent-strong);
+}
+
+.pricing-swiper .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid var(--cult-ink);
+  outline-offset: -2px;
 }

@@ -21,7 +21,7 @@ export const MobileNavigation = () => (
     <SheetTrigger asChild>
       <button
         aria-label="Открыть меню"
-        className={`flex size-8 shrink-0 items-center justify-center text-cult-ink transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent md:hidden ${styles.trigger}`}
+        className={`flex size-8 shrink-0 items-center justify-center text-cult-ink transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent md:hidden ${styles.trigger}`}
         data-testid="site-mobile-menu-open-button"
         title="Открыть меню"
         type="button"
@@ -40,7 +40,7 @@ export const MobileNavigation = () => (
         {siteNavItems.map((item) => (
           <SheetClose asChild key={item.href}>
             <Link
-              className="border-b border-cult-ink py-5 transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cult-accent"
+              className="border-b border-cult-ink py-5 transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cult-accent"
               data-testid={`site-mobile-nav-${item.testIdPart}-link`}
               href={item.href}
             >

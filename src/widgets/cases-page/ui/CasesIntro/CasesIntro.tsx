@@ -6,7 +6,7 @@ export const CasesIntro = () => (
   <section className="w-full px-6 pb-7 pt-11 text-cult-slate md:pb-[6px] md:pt-[43px] xl:px-0">
     <div className="container">
       <div className="mx-auto text-center">
-        <h1 className="font-nauryz text-[36px] font-bold uppercase leading-[44px] text-cult-accent md:text-[40px] md:leading-[48px]">
+        <h1 className="font-nauryz text-[36px] font-bold uppercase leading-[44px] text-cult-accent-strong md:text-[40px] md:leading-[48px]">
           {casesIntro.title}
         </h1>
         <p

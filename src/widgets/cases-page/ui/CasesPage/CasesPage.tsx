@@ -12,6 +12,6 @@ export const CasesPage = () => (
       <CasesIntro />
       <CasesGallery />
     </main>
-    <Footer />
+    <Footer id="contact" />
   </>
 );

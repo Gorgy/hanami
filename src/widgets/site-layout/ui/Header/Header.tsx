@@ -18,11 +18,11 @@ export const Header = () => (
 
       <nav
         aria-label="Основная навигация"
-        className="hidden items-center gap-9 text-xs font-medium uppercase leading-none text-cult-ink md:absolute md:left-[19.375%] md:top-[11px] md:flex"
+        className="hidden items-center gap-9 text-[13px] font-bold uppercase leading-none text-cult-ink md:absolute md:left-[19.375%] md:top-[11px] md:flex"
       >
         {siteNavItems.map((item) => (
           <Link
-            className="transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
+            className="transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
             data-testid={`site-header-nav-${item.testIdPart}-link`}
             href={item.href}
             key={item.href}

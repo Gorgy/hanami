@@ -6,6 +6,7 @@ import * as React from 'react';
 import { cn } from '@shared/lib/cn';
 
 const Accordion = AccordionPrimitive.Root;
+const AccordionHeader = AccordionPrimitive.Header;
 
 const AccordionItem = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Item>,
@@ -19,13 +20,11 @@ const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
 >(({ className, ...props }, ref) => (
-  <AccordionPrimitive.Header className="contents">
-    <AccordionPrimitive.Trigger
-      ref={ref}
-      className={cn(className)}
-      {...props}
-    />
-  </AccordionPrimitive.Header>
+  <AccordionPrimitive.Trigger
+    ref={ref}
+    className={cn(className)}
+    {...props}
+  />
 ));
 AccordionTrigger.displayName = 'AccordionTrigger';
 
@@ -43,4 +42,4 @@ const AccordionContent = React.forwardRef<
 ));
 AccordionContent.displayName = 'AccordionContent';
 
-export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };
+export { Accordion, AccordionContent, AccordionHeader, AccordionItem, AccordionTrigger };

@@ -1,0 +1,33 @@
+.content[data-state="open"] {
+  animation: expand 260ms ease-out;
+}
+
+.content[data-state="closed"] {
+  animation: collapse 200ms ease-in both;
+}
+
+@keyframes expand {
+  from {
+    height: 0;
+  }
+
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes collapse {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+
+  to {
+    height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content[data-state] {
+    animation: none;
+  }
+}

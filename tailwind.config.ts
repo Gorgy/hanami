@@ -11,10 +11,11 @@ const config: Config = {
         cult: {
           ink: '#0E1014',
           slate: '#0F172A',
-          muted: '#94A3B8',
+          muted: 'var(--cult-muted)',
           surface: '#EDEDED',
           footer: '#E8E8E8',
           accent: '#17AA74',
+          'accent-strong': 'var(--cult-accent-strong)',
         },
       },
       borderRadius: {

@@ -13,8 +13,8 @@ const nauryzRedKeds = localFont({
 
 export const Hero = () => (
   <section className="w-full bg-cult-ink text-white" id="about">
-    <div className="relative mx-auto min-h-[calc(100svh-40px)] w-full overflow-hidden px-6 py-16 md:px-0 md:py-0">
-      <div className="relative z-10 md:absolute md:left-[3.28125%] md:top-[34.3%] md:w-[clamp(486px,38vw,680px)]">
+    <div className="mx-auto min-h-[calc(100svh-40px)] w-full px-6 py-16 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-center md:gap-6 md:px-8 md:py-0 xl:px-12">
+      <div className="max-w-[680px]">
         <h1
           className={cn(
             nauryzRedKeds.className,
@@ -23,7 +23,7 @@ export const Hero = () => (
         >
           Бизнес <span className="text-cult-accent">замечают раньше</span>, чем ему пишут
         </h1>
-        <p className="mt-5 max-w-[430px] text-base leading-6 text-white md:mt-[clamp(18px,2.8svh,26px)] md:w-[clamp(422px,36vw,500px)] md:text-[clamp(16px,2.3svh,20px)] md:leading-[clamp(18px,2.8svh,25px)]">
+        <p className="mt-5 max-w-[500px] text-base leading-6 text-white md:mt-[clamp(18px,2.8svh,26px)] md:text-[clamp(16px,2.3svh,20px)] md:leading-[clamp(18px,2.8svh,25px)]">
           Создаю контент, который формирует доверие, помогает выделяться среди конкурентов и приводит клиентов.
         </p>
         <Button
@@ -35,13 +35,13 @@ export const Hero = () => (
         </Button>
       </div>
 
-      <div className="pointer-events-none absolute left-[39.3%] top-0 hidden h-[99.5%] w-[60.7%] md:block">
+      <div className="pointer-events-none relative hidden aspect-square max-h-[calc(100svh-40px)] w-full md:block">
         <Image
           alt="Примеры контента для социальных сетей"
           className="object-contain"
           fill
           priority
-          sizes="(min-width: 1920px) 1165px, (min-width: 1280px) 61vw, 61vw"
+          sizes="(min-width: 768px) 57vw, 1px"
           src="/images/main/hero-composite.png"
         />
       </div>

@@ -25,7 +25,7 @@ export const RequisitesPage = () => (
                   <p key={line}>
                     {row.href ? (
                       <a
-                        className="transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
+                        className="transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
                         href={row.href}
                       >
                         {line}

@@ -17,7 +17,7 @@ export const AboutPage = () => (
     <Header />
     <main className={cn("w-full", styles.main)} data-testid="about-page">
       <section className="w-full px-6 pb-14 pt-10 md:px-10 lg:px-0 lg:pb-[8.36vw] lg:pt-[42px] xl:pb-[107px]">
-        <h1 className="text-center font-nauryz text-[34px] font-bold uppercase leading-[1.2] text-cult-accent lg:text-[40px] lg:leading-[48px]">
+        <h1 className="text-center font-nauryz text-[34px] font-bold uppercase leading-[1.2] text-cult-accent-strong lg:text-[40px] lg:leading-[48px]">
           Мой подход
         </h1>
 
@@ -83,7 +83,7 @@ export const AboutPage = () => (
           sizes="100vw"
           src="/images/about/cta-background.jpg"
         />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 mx-auto flex min-h-[416px] w-full max-w-[1280px] flex-col justify-center px-6 py-14 md:px-10 lg:px-[10.16vw] lg:py-0 xl:px-[130px]">
           <div className="max-w-[558px] lg:max-w-[47vw] xl:max-w-[558px]">
             <h2 className="text-[30px] font-extrabold leading-[1.12] lg:text-[34px] lg:leading-[38px]">

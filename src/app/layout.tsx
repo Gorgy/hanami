@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Ханами | Контент и SMM для бизнеса',
   description:
     'Создаю контент и SMM-сопровождение для бизнеса: стратегия, съемки, Reels, публикации, аналитика и продвижение.',
   openGraph: {

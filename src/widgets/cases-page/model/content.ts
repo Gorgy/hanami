@@ -26,7 +26,7 @@ export const caseCards: TCaseCard[] = [
     imageSrc: '/images/cases/eloisa.jpg',
     imageAlt: 'Интерьер медицинской клиники Элоиса',
     logoSrc: '/images/cases/eloisa-logo.svg',
-    logoWidth: 229,
+    logoWidth: 228,
     logoHeight: 74,
     imagePosition: 'center 18%',
     overlayClassName: 'bg-black/40',
@@ -106,6 +106,7 @@ export const caseDetails: Record<string, TCaseDetail> = {
     workImage: {
       src: '/images/cases/comfers/shoot.png',
       alt: 'Съёмочный процесс Comfers',
+      priority: true,
     },
     workMarginClassName: 'md:mt-[29px]',
     metricValueClassName: 'md:text-[40px]',
@@ -280,6 +281,7 @@ export const caseDetails: Record<string, TCaseDetail> = {
       src: '/images/cases/health-tech/store.png',
       alt: 'Интерьер салона Техника здоровья',
       containerClassName: 'md:h-[384px]',
+      priority: true,
     },
     metricValueClassName: 'md:text-[20px] md:leading-[28px]',
     metrics: [

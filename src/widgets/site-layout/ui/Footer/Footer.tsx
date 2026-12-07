@@ -35,7 +35,7 @@ export const Footer = ({ id }: TProps) => (
         <p className="text-[41px] font-bold italic leading-none text-cult-ink">
           Ханами
         </p>
-        <div className="mt-8 space-y-[3px] text-[10px] uppercase leading-[13px] text-cult-muted xl:mt-[30px]">
+        <div className="mt-8 max-w-[190px] space-y-[3px] text-xs uppercase leading-tight text-cult-muted xl:mt-5">
           <p>© 2026 Белова Е. А.</p>
           <p>Плательщик налога на профессиональный доход</p>
           <p>ИНН 524001636547</p>
@@ -45,11 +45,11 @@ export const Footer = ({ id }: TProps) => (
       <div className="mt-8 md:mt-[22px] xl:absolute xl:left-[19.375%] xl:top-[46px] xl:mt-0">
         <nav
           aria-label="Навигация в подвале"
-          className="flex flex-wrap gap-7 text-xs font-medium uppercase leading-none text-cult-ink"
+          className="flex flex-wrap gap-7 text-sm font-bold uppercase leading-none text-cult-ink"
         >
           {siteNavItems.map((item) => (
             <Link
-              className="transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
+              className="transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
               data-testid={`site-footer-nav-${item.testIdPart}-link`}
               href={item.href}
               key={item.href}
@@ -58,16 +58,16 @@ export const Footer = ({ id }: TProps) => (
             </Link>
           ))}
         </nav>
-        <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[10px] uppercase leading-[18px] text-cult-muted xl:mt-[14px]">
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold uppercase leading-5 text-cult-ink xl:mt-[14px] xl:max-w-[42vw]">
           <Link
-            className="transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
+            className="transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
             data-testid="site-footer-privacy-link"
             href="/privacy"
           >
             Политика конфиденциальности
           </Link>
           <Link
-            className="transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
+            className="transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
             data-testid="site-footer-requisites-link"
             href="/details"
           >
@@ -82,7 +82,7 @@ export const Footer = ({ id }: TProps) => (
           связаться со мной
         </p>
         <a
-          className="mt-2 block break-words text-[22px] font-black leading-[23px] text-cult-slate transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
+          className="mt-2 block break-words text-[22px] font-black leading-[23px] text-cult-slate transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
           data-testid="site-footer-email-link"
           href={`mailto:${siteContactEmail}`}
         >

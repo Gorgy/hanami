@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-cult-accent text-white hover:bg-[#129764]',
-        ghost: 'bg-transparent text-cult-ink hover:text-cult-accent',
+        ghost: 'bg-transparent text-cult-ink hover:text-cult-accent-strong',
       },
       size: {
         sm: 'h-7 px-5 text-xs',
