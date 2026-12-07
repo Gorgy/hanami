@@ -18,7 +18,7 @@ export const BottomCta = () => (
       </div>
       <Button
         asChild
-        className="mt-8 h-10 w-[208px] px-0 text-sm uppercase xl:absolute xl:left-[896px] xl:top-[183px] xl:mt-0"
+        className="mt-8 self-start xl:absolute xl:left-[896px] xl:top-[183px] xl:mt-0"
         data-testid="main-bottom-cta-button"
       >
         <a href="mailto:raduzhnaya.el@gmail.com">Обсудить проект</a>

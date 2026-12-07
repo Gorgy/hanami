@@ -9,6 +9,9 @@ type TProps = {
   id?: string;
 };
 
+const documentLinkClassName =
+  "w-fit transition hover:text-cult-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
 const VkIcon = () => (
   <svg
     aria-hidden="true"
@@ -30,7 +33,7 @@ export const Footer = ({ id }: TProps) => (
     className="w-full bg-cult-footer px-6 py-8 xl:h-[174px] xl:px-0 xl:py-0"
     id={id}
   >
-    <div className="relative mx-auto w-full md:grid md:grid-cols-[220px_minmax(0,1fr)_minmax(260px,340px)] md:gap-8 xl:block xl:h-full">
+    <div className="relative mx-auto w-full md:grid md:grid-cols-[minmax(160px,220px)_minmax(200px,1fr)_minmax(240px,340px)] md:gap-8 xl:block xl:h-full">
       <div className="xl:absolute xl:left-[3.75%] xl:top-[15px]">
         <p className="text-[41px] font-bold italic leading-none text-cult-ink">
           Ханами
@@ -58,23 +61,34 @@ export const Footer = ({ id }: TProps) => (
             </Link>
           ))}
         </nav>
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm font-bold uppercase leading-5 text-cult-ink xl:mt-[14px] xl:max-w-[42vw]">
+        <nav
+          aria-label="Документы в подвале"
+          className="mt-5 flex flex-col items-start gap-px text-[10px] font-normal uppercase leading-[18px] text-[#5f7085] xl:mt-4"
+        >
+          <div className="flex flex-wrap gap-x-4 gap-y-px xl:grid xl:grid-cols-[205px_auto] xl:gap-0">
+            <Link
+              className={documentLinkClassName}
+              data-testid="site-footer-privacy-link"
+              href="/privacy"
+            >
+              Политика конфиденциальности
+            </Link>
+            <Link
+              className={documentLinkClassName}
+              data-testid="site-footer-requisites-link"
+              href="/details"
+            >
+              Реквизиты
+            </Link>
+          </div>
           <Link
-            className="transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
-            data-testid="site-footer-privacy-link"
-            href="/privacy"
+            className={documentLinkClassName}
+            data-testid="site-footer-consent-link"
+            href="/consent"
           >
-            Политика конфиденциальности
+            Согласие на обработку персональных данных
           </Link>
-          <Link
-            className="transition hover:text-cult-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
-            data-testid="site-footer-requisites-link"
-            href="/details"
-          >
-            Реквизиты
-          </Link>
-          <span>Согласие на обработку персональных данных</span>
-        </div>
+        </nav>
       </div>
 
       <div className="mt-8 md:mt-[22px] xl:absolute xl:right-[3.75%] xl:top-8 xl:mt-0">

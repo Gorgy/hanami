@@ -59,7 +59,7 @@ const PricingCard = ({
     </p>
     <Button
       asChild
-      className="mt-8 h-10 w-[208px] min-w-[208px] shrink-0 self-center whitespace-nowrap px-0 text-sm uppercase"
+      className="mt-8 shrink-0 self-center whitespace-nowrap"
       data-testid={`pricing-section-${variant}-${index + 1}-cta-button`}
     >
       <a href="mailto:raduzhnaya.el@gmail.com">Обсудить проект</a>

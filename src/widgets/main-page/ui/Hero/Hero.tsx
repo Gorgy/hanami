@@ -28,8 +28,9 @@ export const Hero = () => (
         </p>
         <Button
           asChild
-          className="mt-7 h-[33px] w-[164px] px-0 text-sm md:mt-[clamp(24px,3.5svh,34px)] md:h-[clamp(33px,4.7svh,42px)] md:w-[clamp(164px,15vw,196px)] md:text-[clamp(14px,1.8svh,16px)]"
+          className="mt-7 md:mt-[clamp(24px,3.5svh,34px)]"
           data-testid="main-hero-cta-button"
+          size="hero"
         >
           <a href="#contact">Обсудить проект</a>
         </Button>

@@ -53,7 +53,7 @@ export const MobileNavigation = () => (
       <SheetClose asChild>
         <Button
           asChild
-          className="mt-auto h-11 w-full text-sm"
+          className="mt-auto w-full py-3"
           data-testid="site-mobile-menu-cta-button"
         >
           <a href="#contact">Обсудить проект</a>

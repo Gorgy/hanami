@@ -95,7 +95,7 @@ export const AboutPage = () => (
           </div>
           <Button
             asChild
-            className="mt-8 h-10 w-[208px] px-0 text-sm lg:absolute lg:left-[70vw] lg:top-[183px] lg:mt-0 xl:left-[896px]"
+            className="mt-8 self-start lg:absolute lg:left-[70vw] lg:top-[183px] lg:mt-0 xl:left-[896px]"
             data-testid="about-cta-button"
           >
             <a href="mailto:raduzhnaya.el@gmail.com">Обсудить проект</a>

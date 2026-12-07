@@ -126,7 +126,7 @@ export const ServicesAccordion = () => {
                     </div>
                     <Button
                       asChild
-                      className="mt-5 bg-white px-8 text-cult-ink hover:bg-white/90"
+                      className="mt-5 bg-white text-cult-ink hover:bg-white/90"
                       data-testid={`services-${item.id}-cta-button`}
                     >
                       <a href="#contact">

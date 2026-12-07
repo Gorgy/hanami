@@ -5,7 +5,7 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@shared/lib/cn';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-full font-medium uppercase transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center rounded-full text-center font-sans uppercase transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
@@ -13,8 +13,9 @@ const buttonVariants = cva(
         ghost: 'bg-transparent text-cult-ink hover:text-cult-accent-strong',
       },
       size: {
-        sm: 'h-7 px-5 text-xs',
-        md: 'h-10 px-8 text-sm',
+        sm: 'px-[15px] py-[5px] text-xs font-normal',
+        md: 'px-[38px] py-2.5 text-sm font-medium',
+        hero: 'px-4 py-1.5 text-sm font-medium leading-[21px]',
       },
     },
     defaultVariants: {

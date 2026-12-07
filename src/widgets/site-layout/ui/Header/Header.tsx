@@ -34,7 +34,7 @@ export const Header = () => (
 
       <Button
         asChild
-        className="ml-auto h-[26px] w-[126px] shrink-0 px-0 text-xs md:absolute md:right-[3.515625%] md:top-[7px]"
+        className="ml-auto shrink-0 md:absolute md:right-[2.5%] md:top-[7px] md:px-7"
         data-testid="site-header-cta-button"
         size="sm"
       >
