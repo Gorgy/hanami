@@ -1,6 +1,8 @@
 import { Send } from "lucide-react";
 import Link from "next/link";
 
+import { siteContactEmail } from "@shared/config/site";
+
 import { siteNavItems } from "../../model/content";
 
 type TProps = {
@@ -57,7 +59,13 @@ export const Footer = ({ id }: TProps) => (
           ))}
         </nav>
         <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-[10px] uppercase leading-[18px] text-cult-muted xl:mt-[14px]">
-          <span>Политика конфиденциальности</span>
+          <Link
+            className="transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
+            data-testid="site-footer-privacy-link"
+            href="/privacy"
+          >
+            Политика конфиденциальности
+          </Link>
           <Link
             className="transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
             data-testid="site-footer-requisites-link"
@@ -76,9 +84,9 @@ export const Footer = ({ id }: TProps) => (
         <a
           className="mt-2 block break-words text-[22px] font-black leading-[23px] text-cult-slate transition hover:text-cult-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent"
           data-testid="site-footer-email-link"
-          href="mailto:raduzhnaya.el@gmail.com"
+          href={`mailto:${siteContactEmail}`}
         >
-          raduzhnaya.el@gmail.com
+          {siteContactEmail}
         </a>
         <div className="mt-4 flex items-center gap-4 text-cult-slate xl:mt-[13px]">
           <a
