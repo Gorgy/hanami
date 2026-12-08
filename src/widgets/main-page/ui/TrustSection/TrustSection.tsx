@@ -1,5 +1,6 @@
 import Image from 'next/image';
 
+import { publicAssetPath } from '@shared/config/site';
 import { cn } from '@shared/lib/cn';
 
 import { trustCards } from '../../model/content';
@@ -26,7 +27,7 @@ export const TrustSection = () => (
                 card.className,
               )}
             >
-              <Image alt={card.alt} className="object-contain" fill sizes="(min-width: 1280px) 390px, 272px" src={card.src} />
+              <Image alt={card.alt} className="object-contain" fill sizes="(min-width: 1280px) 390px, 272px" src={publicAssetPath(card.src)} />
             </div>
           </article>
         ))}

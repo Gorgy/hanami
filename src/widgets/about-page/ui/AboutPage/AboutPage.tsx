@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { ContactTrigger } from "@features/contact-request";
+import { publicAssetPath } from "@shared/config/site";
 import { cn } from "@shared/lib/cn";
 import { Footer, Header } from "@widgets/site-layout";
 
@@ -42,7 +43,7 @@ export const AboutPage = () => (
                 fetchPriority="high"
                 loading="eager"
                 sizes="(min-width: 1280px) 461px, (min-width: 1024px) 36vw, (min-width: 768px) 50vw, calc(100vw - 48px)"
-                src="/images/about/portrait-standing.jpg"
+                src={publicAssetPath("/images/about/portrait-standing.jpg")}
                 unoptimized
               />
             </div>
@@ -56,7 +57,7 @@ export const AboutPage = () => (
                 fill
                 priority
                 sizes="(min-width: 1280px) 393px, (min-width: 1024px) 31vw, (min-width: 768px) 50vw, calc(100vw - 48px)"
-                src="/images/about/portrait-laptop.jpg"
+                src={publicAssetPath("/images/about/portrait-laptop.jpg")}
               />
             </div>
 
@@ -81,7 +82,7 @@ export const AboutPage = () => (
           className={styles.ctaPhoto}
           fill
           sizes="100vw"
-          src="/images/about/cta-background.jpg"
+          src={publicAssetPath("/images/about/cta-background.jpg")}
         />
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 mx-auto flex min-h-[416px] w-full max-w-[1280px] flex-col justify-center px-6 py-14 md:px-10 lg:px-[10.16vw] lg:py-0 xl:px-[130px]">

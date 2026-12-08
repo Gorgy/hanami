@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { ContactTrigger } from "@features/contact-request";
+import { publicAssetPath } from "@shared/config/site";
 import { cn } from "@shared/lib/cn";
 import {
   Accordion,
@@ -134,7 +135,7 @@ export const ServicesAccordion = () => {
                           className="h-auto w-full max-w-[350px] rounded-[28px] object-cover md:rounded-[40px]"
                           height={expandedContent.image.height}
                           sizes="(max-width: 398px) calc(100vw - 48px), 350px"
-                          src={expandedContent.image.src}
+                          src={publicAssetPath(expandedContent.image.src)}
                           width={expandedContent.image.width}
                         />
                         <div className="max-w-[724px]">

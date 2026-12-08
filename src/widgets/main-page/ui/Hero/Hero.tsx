@@ -2,6 +2,7 @@ import Image from 'next/image';
 import localFont from 'next/font/local';
 
 import { ContactTrigger } from '@features/contact-request';
+import { publicAssetPath } from '@shared/config/site';
 import { cn } from '@shared/lib/cn';
 
 const nauryzRedKeds = localFont({
@@ -40,7 +41,7 @@ export const Hero = () => (
           fill
           priority
           sizes="(min-width: 768px) 57vw, 1px"
-          src="/images/main/hero-composite.png"
+          src={publicAssetPath('/images/main/hero-composite.png')}
         />
       </div>
     </div>

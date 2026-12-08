@@ -13,8 +13,9 @@ import { useContactForm } from "../../model/useContactForm";
 import styles from "./ContactForm.module.scss";
 
 export const ContactForm = () => {
-  const { errors, formRef, handleSubmit, pending, result, successRef } =
+  const { errors, formRef, handleSubmit, opensEmailDraft, pending, result, successRef } =
     useContactForm();
+  const submitLabel = opensEmailDraft ? "Открыть почтовое приложение" : "Отправить";
 
   if (result.status === "sent") {
     return (
@@ -163,7 +164,7 @@ export const ContactForm = () => {
           data-testid="contact-request-submit-button"
           type="submit"
         >
-          {pending ? "Отправляю…" : "Отправить"}
+          {pending ? "Отправляю…" : submitLabel}
         </Button>
         <p className="sr-only" role="status">
           {pending ? "Отправка сообщения" : ""}

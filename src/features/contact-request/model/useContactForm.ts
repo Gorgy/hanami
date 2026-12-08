@@ -8,8 +8,19 @@ import {
   type FormEvent,
 } from "react";
 
-import { submitContactRequest } from "../api/submitContactRequest";
-import { validateContactForm, type TContactResult } from "./contactForm";
+import { siteContactEmail } from "@shared/config/site";
+
+import { formatContactEmail } from "../lib/formatContactEmail";
+import {
+  contactEmailSubject,
+  validateContactForm,
+  type TContactResult,
+} from "./contactForm";
+
+const loadContactAction =
+  process.env.NEXT_PUBLIC_STATIC_EXPORT === "true"
+    ? null
+    : () => import("../api/submitContactRequest");
 
 export const useContactForm = () => {
   const [result, setResult] = useState<TContactResult>({ status: "idle" });
@@ -44,7 +55,7 @@ export const useContactForm = () => {
     }
 
     const data = new FormData(event.currentTarget);
-    const { errors } = validateContactForm(data);
+    const { errors, ...contact } = validateContactForm(data);
 
     if (Object.keys(errors).length > 0) {
       setResult({ status: "invalid", errors });
@@ -52,8 +63,19 @@ export const useContactForm = () => {
     }
 
     setResult({ status: "idle" });
+    if (!loadContactAction) {
+      const subject = encodeURIComponent(contactEmailSubject);
+      const body = encodeURIComponent(
+        formatContactEmail(contact).replace(/\r?\n/g, "\r\n"),
+      );
+
+      window.location.href = `mailto:${siteContactEmail}?subject=${subject}&body=${body}`;
+      return;
+    }
+
     startTransition(async () => {
       try {
+        const { submitContactRequest } = await loadContactAction();
         setResult(await submitContactRequest(data));
       } catch {
         // Ошибку SMTP фиксирует сервер. Здесь показываем статус и способ связаться напрямую.
@@ -62,5 +84,13 @@ export const useContactForm = () => {
     });
   };
 
-  return { errors, formRef, handleSubmit, pending, result, successRef };
+  return {
+    errors,
+    formRef,
+    handleSubmit,
+    opensEmailDraft: !loadContactAction,
+    pending,
+    result,
+    successRef,
+  };
 };

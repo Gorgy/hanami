@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { publicAssetPath } from '@shared/config/site';
 import { cn } from '@shared/lib/cn';
 
 import { caseCards } from '../../model/content';
@@ -24,7 +25,7 @@ export const CasesGallery = () => (
             fill
             priority={index < 2}
             sizes="(min-width: 1280px) 1202px, calc(100vw - 48px)"
-            src={caseCard.imageSrc}
+            src={publicAssetPath(caseCard.imageSrc)}
             style={{ objectPosition: caseCard.imagePosition }}
           />
           <div aria-hidden="true" className={cn('absolute inset-0', caseCard.overlayClassName)} />
@@ -33,7 +34,7 @@ export const CasesGallery = () => (
             className={cn('absolute top-1/2 h-auto -translate-y-1/2', caseCard.logoClassName)}
             height={caseCard.logoHeight}
             sizes="260px"
-            src={caseCard.logoSrc}
+            src={publicAssetPath(caseCard.logoSrc)}
             width={caseCard.logoWidth}
           />
         </Link>

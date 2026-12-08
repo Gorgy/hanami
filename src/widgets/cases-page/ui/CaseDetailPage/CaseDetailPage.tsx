@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 
+import { publicAssetPath } from '@shared/config/site';
 import { cn } from '@shared/lib/cn';
 import { Footer, Header } from '@widgets/site-layout';
 
@@ -41,7 +42,7 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
           className={cn('mx-auto mt-2 h-auto max-h-[52px] w-auto max-w-[75vw]', caseDetail.logoClassName)}
           height={caseDetail.logoHeight}
           priority
-          src={caseDetail.logoSrc}
+          src={publicAssetPath(caseDetail.logoSrc)}
           width={caseDetail.logoWidth}
         />
       </header>
@@ -87,7 +88,7 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
                   fill
                   priority={index === 0}
                   sizes={caseDetail.introMediaVariant === 'pair' ? '(min-width: 768px) 234px, 45vw' : '(min-width: 768px) 442px, calc(100vw - 48px)'}
-                  src={image.src}
+                  src={publicAssetPath(image.src)}
                 />
               </div>
             ))}
@@ -113,7 +114,7 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
               fill
               priority={caseDetail.workImage.priority}
               sizes="(min-width: 1024px) 627px, calc(100vw - 48px)"
-              src={caseDetail.workImage.src}
+              src={publicAssetPath(caseDetail.workImage.src)}
             />
           </div>
 
@@ -163,7 +164,7 @@ export const CaseDetailPage = ({ caseDetail }: TProps) => (
           className={styles.resultImage}
           fill
           sizes="100vw"
-          src={caseDetail.resultImage}
+          src={publicAssetPath(caseDetail.resultImage)}
           style={{ '--result-image-position': caseDetail.resultImagePosition } as CSSProperties}
         />
         <div aria-hidden="true" className={cn('absolute inset-0', caseDetail.resultOverlayClassName)} />

@@ -37,13 +37,15 @@ export const contactInputs = [
   },
 ] as const;
 
-type TContactFields = keyof typeof contactFieldLimits | "consent";
+export type TContactDetails = Record<keyof typeof contactFieldLimits, string>;
 
-export type TContactErrors = Partial<Record<TContactFields, string>>;
+export type TContactErrors = Partial<Record<keyof TContactDetails | "consent", string>>;
 
 export type TContactResult =
   | { status: "idle" | "sent" | "unavailable" }
   | { status: "invalid"; errors: TContactErrors };
+
+export const contactEmailSubject = "Новая заявка с сайта «Ханами»";
 
 const emailPattern =
   /^[a-z0-9.!#$%&'*+/=?^_{}|~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i;

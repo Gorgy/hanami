@@ -4,13 +4,17 @@ import { createTransport } from "nodemailer";
 
 import { siteContactEmail } from "@shared/config/site";
 
-import { validateContactForm, type TContactResult } from "../model/contactForm";
+import { formatContactEmail } from "../lib/formatContactEmail";
+import {
+  contactEmailSubject,
+  validateContactForm,
+  type TContactResult,
+} from "../model/contactForm";
 
 export const submitContactRequest = async (
   data: FormData,
 ): Promise<TContactResult> => {
-  const { name, phone, city, email, message, errors } =
-    validateContactForm(data);
+  const { errors, ...contact } = validateContactForm(data);
 
   if (Object.keys(errors).length > 0) {
     return { status: "invalid", errors };
@@ -53,17 +57,9 @@ export const submitContactRequest = async (
     await transport.sendMail({
       from,
       to: siteContactEmail,
-      replyTo: { address: email, name: "" },
-      subject: "Новая заявка с сайта «Ханами»",
-      text: [
-        `ФИО: ${name}`,
-        `E-mail: ${email}`,
-        phone && `Телефон: ${phone}`,
-        city && `Город: ${city}`,
-        message && `\n${message}`,
-      ]
-        .filter(Boolean)
-        .join("\n"),
+      replyTo: { address: contact.email, name: "" },
+      subject: contactEmailSubject,
+      text: formatContactEmail(contact),
     });
   } catch {
     throw new Error("Не удалось отправить заявку через SMTP");
