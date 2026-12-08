@@ -15,6 +15,7 @@ const config: Config = {
           surface: '#EDEDED',
           footer: '#E8E8E8',
           accent: '#17AA74',
+          'accent-on-dark': 'var(--cult-accent-on-dark)',
           'accent-strong': 'var(--cult-accent-strong)',
         },
       },

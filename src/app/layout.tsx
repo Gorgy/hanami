@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
+import { ContactDialogProvider } from '@features/contact-request';
+
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -17,7 +19,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ru">
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <ContactDialogProvider>{children}</ContactDialogProvider>
+      </body>
     </html>
   );
 }

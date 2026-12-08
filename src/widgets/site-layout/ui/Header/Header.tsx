@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { Button } from "@shared/ui/button";
+import { ContactTrigger } from "@features/contact-request";
 
 import { siteNavItems } from "../../model/content";
 import { MobileNavigation } from "../MobileNavigation/MobileNavigation";
@@ -32,14 +32,11 @@ export const Header = () => (
         ))}
       </nav>
 
-      <Button
-        asChild
+      <ContactTrigger
         className="ml-auto shrink-0 md:absolute md:right-[2.5%] md:top-[7px] md:px-7"
         data-testid="site-header-cta-button"
         size="sm"
-      >
-        <a href="#contact">Обсудить проект</a>
-      </Button>
+      />
 
       <div className="ml-2 flex md:hidden">
         <MobileNavigation />

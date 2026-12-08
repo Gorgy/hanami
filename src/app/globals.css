@@ -25,6 +25,7 @@
   --cult-slate: #0f172a;
   --cult-muted: #39475b;
   --cult-accent: #17aa74;
+  --cult-accent-on-dark: #2bcb8c;
   --cult-accent-strong: #086645;
   --cult-surface: #ededed;
   --cult-footer: #e8e8e8;
@@ -40,6 +41,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -48,6 +50,17 @@ body {
   overflow-x: hidden;
   background: var(--background);
   color: var(--foreground);
+}
+
+@supports (scrollbar-gutter: stable) {
+  html:has(body[data-scroll-locked]) {
+    overflow-y: hidden;
+  }
+
+  /* Место под полосу уже зарезервировано на html. */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+  }
 }
 
 @layer base {

@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-import { Button } from "@shared/ui/button";
+import { ContactTrigger } from "@features/contact-request";
 import { cn } from "@shared/lib/cn";
 import {
   Accordion,
@@ -141,15 +141,12 @@ export const ServicesAccordion = () => {
                           <div className="space-y-[5px] text-lg leading-7 md:text-[22px] md:leading-normal">
                             {expandedContent.blocks.map(renderExpandedBlock)}
                           </div>
-                          <Button
-                            asChild
+                          <ContactTrigger
                             className="mt-5 bg-white text-cult-ink hover:bg-white/90"
                             data-testid={`services-${item.id}-cta-button`}
                           >
-                            <a href="#contact">
-                              {expandedContent.buttonLabel ?? "Обсудить проект"}
-                            </a>
-                          </Button>
+                            {expandedContent.buttonLabel}
+                          </ContactTrigger>
                         </div>
                       </div>
                     )}

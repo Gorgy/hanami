@@ -5,7 +5,7 @@ import type { Swiper as TSwiper } from "swiper";
 import { A11y, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import { Button } from "@shared/ui/button";
+import { ContactTrigger } from "@features/contact-request";
 
 import { pricingPackages } from "../../model/content";
 import type { TPricingPackage } from "../../model/types";
@@ -57,13 +57,10 @@ const PricingCard = ({
     <p className="mt-auto pt-[18px] text-[22px] font-black leading-[22px] text-cult-accent-strong">
       Стоимость: {item.price}
     </p>
-    <Button
-      asChild
+    <ContactTrigger
       className="mt-8 shrink-0 self-center whitespace-nowrap"
       data-testid={`pricing-section-${variant}-${index + 1}-cta-button`}
-    >
-      <a href="mailto:raduzhnaya.el@gmail.com">Обсудить проект</a>
-    </Button>
+    />
   </article>
 );
 

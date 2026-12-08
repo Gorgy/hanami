@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import localFont from 'next/font/local';
 
+import { ContactTrigger } from '@features/contact-request';
 import { cn } from '@shared/lib/cn';
-import { Button } from '@shared/ui/button';
 
 const nauryzRedKeds = localFont({
   display: 'swap',
@@ -26,14 +26,11 @@ export const Hero = () => (
         <p className="mt-5 max-w-[500px] text-base leading-6 text-white md:mt-[clamp(18px,2.8svh,26px)] md:text-[clamp(16px,2.3svh,20px)] md:leading-[clamp(18px,2.8svh,25px)]">
           Создаю контент, который формирует доверие, помогает выделяться среди конкурентов и приводит клиентов.
         </p>
-        <Button
-          asChild
+        <ContactTrigger
           className="mt-7 md:mt-[clamp(24px,3.5svh,34px)]"
           data-testid="main-hero-cta-button"
           size="hero"
-        >
-          <a href="#contact">Обсудить проект</a>
-        </Button>
+        />
       </div>
 
       <div className="pointer-events-none relative hidden aspect-square max-h-[calc(100svh-40px)] w-full md:block">

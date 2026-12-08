@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import { Button } from '@shared/ui/button';
+import { ContactTrigger } from '@features/contact-request';
 
 export const BottomCta = () => (
   <section className="relative min-h-[360px] w-full overflow-hidden xl:min-h-[416px]" id="contact">
@@ -16,13 +16,10 @@ export const BottomCta = () => (
           решения.
         </p>
       </div>
-      <Button
-        asChild
+      <ContactTrigger
         className="mt-8 self-start xl:absolute xl:left-[896px] xl:top-[183px] xl:mt-0"
         data-testid="main-bottom-cta-button"
-      >
-        <a href="mailto:raduzhnaya.el@gmail.com">Обсудить проект</a>
-      </Button>
+      />
     </div>
   </section>
 );

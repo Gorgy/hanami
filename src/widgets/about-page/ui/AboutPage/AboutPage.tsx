@@ -1,7 +1,7 @@
 import Image from "next/image";
 
+import { ContactTrigger } from "@features/contact-request";
 import { cn } from "@shared/lib/cn";
-import { Button } from "@shared/ui/button";
 import { Footer, Header } from "@widgets/site-layout";
 
 import {
@@ -93,13 +93,10 @@ export const AboutPage = () => (
               {aboutCta.description}
             </p>
           </div>
-          <Button
-            asChild
+          <ContactTrigger
             className="mt-8 self-start lg:absolute lg:left-[70vw] lg:top-[183px] lg:mt-0 xl:left-[896px]"
             data-testid="about-cta-button"
-          >
-            <a href="mailto:raduzhnaya.el@gmail.com">Обсудить проект</a>
-          </Button>
+          />
         </div>
       </section>
     </main>

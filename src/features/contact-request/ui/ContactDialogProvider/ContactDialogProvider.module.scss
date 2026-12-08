@@ -1,0 +1,26 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: var(--cult-ink);
+}
+
+:global(html):has(.overlay) {
+  background-color: var(--cult-ink);
+}
+
+.content {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  width: min(80rem, calc(100% - 1.5rem));
+  height: fit-content;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(2.75rem, 4vw, 3.125rem) clamp(1rem, 4vw, 3rem)
+    clamp(1.5rem, 4.7vw, 3.75rem);
+  background: var(--cult-ink);
+  color: white;
+}
