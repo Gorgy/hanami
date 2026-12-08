@@ -6,6 +6,8 @@ export type TServiceAccordionItem = {
     image: {
       src: string;
       alt: string;
+      width: number;
+      height: number;
     };
     blocks: TServiceExpandedBlock[];
     buttonLabel?: string;

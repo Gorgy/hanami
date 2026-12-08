@@ -10,6 +10,8 @@ export const serviceAccordionItems: TServiceAccordionItem[] = [
       image: {
         src: "/images/services/business-support.png",
         alt: "Ноутбук с рабочим интерфейсом для сопровождения бизнеса",
+        width: 1024,
+        height: 768,
       },
       blocks: [
         {
@@ -47,6 +49,8 @@ export const serviceAccordionItems: TServiceAccordionItem[] = [
       image: {
         src: "/images/services/content-production.png",
         alt: "Съёмочный процесс для производства контента",
+        width: 445,
+        height: 607,
       },
       blocks: [
         {
@@ -88,6 +92,8 @@ export const serviceAccordionItems: TServiceAccordionItem[] = [
       image: {
         src: "/images/services/custom-format.png",
         alt: "Рабочий процесс съёмки контента Hanami",
+        width: 700,
+        height: 434,
       },
       blocks: [
         {
