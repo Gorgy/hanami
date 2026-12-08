@@ -13,7 +13,7 @@ export const CasesGallery = () => (
       {caseCards.map((caseCard, index) => (
         <Link
           aria-label={`Открыть кейс ${caseCard.title}`}
-          className="group relative block h-[210px] overflow-hidden rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent focus-visible:ring-offset-4 md:h-[264px] md:rounded-[40px]"
+          className="group relative block h-[210px] overflow-hidden rounded-[28px] no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cult-accent focus-visible:ring-offset-4 md:h-[264px] md:rounded-[40px]"
           data-testid={`case-card-${caseCard.id}`}
           href={`/cases/${caseCard.id}`}
           key={caseCard.id}

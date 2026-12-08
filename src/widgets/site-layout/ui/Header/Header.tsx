@@ -6,10 +6,10 @@ import { siteNavItems } from "../../model/content";
 import { MobileNavigation } from "../MobileNavigation/MobileNavigation";
 
 export const Header = () => (
-  <header className="sticky top-0 z-30 w-full bg-white">
+  <header className="sticky top-0 z-30 w-full bg-white [&_a]:no-underline">
     <div className="relative mx-auto flex h-10 w-full items-center px-4 md:px-0">
       <Link
-        className="shrink-0 text-xl font-bold leading-none text-cult-ink md:absolute md:left-[3.75%] md:top-0.5 md:text-2xl"
+        className="shrink-0 text-xl font-bold leading-none text-cult-ink transition-colors hover:text-cult-accent-strong md:absolute md:left-[3.75%] md:top-0.5 md:text-2xl"
         data-testid="site-header-logo-link"
         href="/"
       >

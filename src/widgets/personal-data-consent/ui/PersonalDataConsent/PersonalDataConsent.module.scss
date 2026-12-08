@@ -13,8 +13,11 @@
 
 .documentLink {
   overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-underline-offset: 0.125em;
+  transition: color 150ms ease;
+}
+
+.documentLink:hover {
+  color: var(--cult-accent-strong);
 }
 
 .documentLink:focus-visible {

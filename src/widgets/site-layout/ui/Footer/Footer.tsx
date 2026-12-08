@@ -10,7 +10,7 @@ type TProps = {
 };
 
 const documentLinkClassName =
-  "w-fit transition hover:text-cult-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  "w-fit underline-offset-2 transition-colors hover:text-cult-accent-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const VkIcon = () => (
   <svg
@@ -30,7 +30,7 @@ const VkIcon = () => (
 
 export const Footer = ({ id }: TProps) => (
   <footer
-    className="w-full bg-cult-footer px-6 py-8 xl:h-[174px] xl:px-0 xl:py-0"
+    className="w-full bg-cult-footer px-6 py-8 xl:h-[174px] xl:px-0 xl:py-0 [&_a]:no-underline"
     id={id}
   >
     <div className="relative mx-auto w-full md:grid md:grid-cols-[minmax(160px,220px)_minmax(200px,1fr)_minmax(240px,340px)] md:gap-8 xl:block xl:h-full">

@@ -26,7 +26,7 @@ export const PrivacyPolicy = () => (
           <p>
             Электронная почта для обращений:{" "}
             <a
-              className="break-words underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="break-words transition-colors hover:text-cult-accent-strong focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
               data-testid="privacy-policy-contact-link"
               href={`mailto:${siteContactEmail}`}
             >
