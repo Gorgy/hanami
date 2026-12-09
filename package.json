@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource/jost": "^5.2.8",
@@ -26,12 +27,15 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.5",
+    "@playwright/test": "^1.62.0",
     "@types/node": "^22.10.2",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.0.1",
     "@types/react-dom": "^19.0.2",
+    "axe-core": "^4.12.1",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.1.0",
+    "lefthook": "^2.3.2",
     "postcss": "^8.5.10",
     "prettier": "^3.4.2",
     "sass": "^1.102.0",

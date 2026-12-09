@@ -1,0 +1,10 @@
+pre-commit:
+  piped: true
+  jobs:
+    - name: eslint
+      glob: "*.{js,cjs,mjs,jsx,ts,cts,mts,tsx}"
+      run: npm exec --no -- eslint --max-warnings=0 --no-warn-ignored -- {staged_files}
+    - name: prettier
+      run: npm exec --no -- prettier --check --ignore-unknown -- {staged_files}
+    - name: e2e
+      run: npm run test:e2e
